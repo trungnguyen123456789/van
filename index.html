@@ -310,7 +310,7 @@
                 <div id="aiGradingOverlay">
                     <div class="ai-pulse"></div>
                     <h3 style="color: var(--gold); margin-top: 20px;">AI Giám Khảo Đang Đọc Bài...</h3>
-                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic; font-size: 14px;" id="aiStatusText">Đang sử dụng Pollinations AI đối chiếu Barem chi tiết, chấm điểm khắt khe...</p>
+                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic; font-size: 14px;" id="aiStatusText">AI đang đau đầu khi đọc bài của bạn...</p>
                 </div>
                 <div id="answerFormArea"></div>
                 <button class="submit-btn" id="submitBtnFixed" onclick="submitExam()" style="display: none;">🤖 Nộp bài cho AI Chấm Điểm</button>
@@ -450,49 +450,55 @@
             
             let plainBarem = currentAnswerKey.explanations.replace(/<[^>]*>?/gm, '');
 
-            let promptText = `Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm, bám sát từng barem điểm 0.25đ.
+            let promptText = `Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm.
 Hãy chấm bài làm của học sinh dựa trên Barem chuẩn bên dưới. ĐÂY LÀ YÊU CẦU BẮT BUỘC:
-- Điểm Đọc hiểu (score1): KHÔNG ĐƯỢC VƯỢT QUÁ 4.0
-- Điểm Nghị luận Xã hội (score2): KHÔNG ĐƯỢC VƯỢT QUÁ 2.0
-- Điểm Nghị luận Văn học (score3): KHÔNG ĐƯỢC VƯỢT QUÁ 4.0
-- Nguyên tắc: Chấm CỰC KỲ KHẮT KHE. Nếu học sinh viết lan man, lạc đề, chép lại đề, hoặc quá ngắn, HÃY CHO 0 ĐIỂM HOẶC TRỪ NẶNG. CHỈ TRẢ VỀ ĐỊNH DẠNG JSON, KHÔNG DÙNG MARKDOWN, KHÔNG CÓ TEXT NÀO KHÁC BÊN NGOÀI.
+- Điểm Đọc hiểu (score1): Tối đa 4.0
+- Điểm Nghị luận Xã hội (score2): Tối đa 2.0
+- Điểm Nghị luận Văn học (score3): Tối đa 4.0
+- Nếu học sinh viết lan man, lạc đề, chép lại đề, hoặc quá ngắn: CHO 0 ĐIỂM.
 
 BAREM CHUẨN CỦA BỘ GIÁO DỤC:
 ${plainBarem}
 
 BÀI LÀM CỦA HỌC SINH:
-Phần I (Đọc hiểu): ${p1Text || "Không làm"}
-Phần II Câu 1 (Nghị luận xã hội): ${p2Text || "Không làm"}
-Phần II Câu 2 (Nghị luận văn học): ${p3Text || "Không làm"}
+Phần I: ${p1Text || "Không làm"}
+Phần II Câu 1: ${p2Text || "Không làm"}
+Phần II Câu 2: ${p3Text || "Không làm"}
 
-Output chuẩn JSON phải đúng y hệt mẫu này:
+CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKDOWN NÀO KHÁC BÊN NGOÀI:
 {
   "score1": 0.0,
   "score2": 0.0,
   "score3": 0.0,
-  "summary": "[Tóm tắt 1 câu nội dung bài làm của học sinh]",
-  "pros": "[Chỉ ra ưu điểm cụ thể trong cách hành văn, lập luận]",
-  "cons": "[Chỉ rõ lỗi sai kiến thức, lạc đề, thiếu ý so với barem]",
-  "comment": "[Nhận xét tổng quát và Lời khuyên]"
+  "summary": "Tóm tắt bài làm",
+  "pros": "Ưu điểm",
+  "cons": "Nhược điểm",
+  "comment": "Nhận xét tổng quát"
 }`;
 
             try {
+                // Tinh chỉnh cấu hình gọi Pollinations.ai (chuẩn OpenAI format)
                 const res = await fetch("https://text.pollinations.ai/", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { 
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
                     body: JSON.stringify({
                         messages: [
-                            { role: "system", content: "You are a helpful assistant that strictly outputs valid JSON." },
+                            { role: "system", content: "You are an API that strictly returns valid, raw JSON objects. Do not use markdown wrappers like ```json." },
                             { role: "user", content: promptText }
                         ],
-                        jsonMode: true
+                        jsonMode: true,
+                        model: "openai" // Ép sử dụng model chuẩn để đảm bảo độ chính xác
                     })
                 });
 
-                if (!res.ok) throw new Error("Lỗi kết nối máy chủ AI.");
+                if (!res.ok) throw new Error(`Lỗi kết nối máy chủ AI: ${res.status}`);
                 
                 const aiResponse = await res.text();
                 
+                // Trích xuất JSON an toàn (phòng trường hợp AI vẫn bọc markdown)
                 let jsonString = aiResponse;
                 const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
                 if (jsonMatch) {
@@ -505,6 +511,7 @@ Output chuẩn JSON phải đúng y hệt mẫu này:
                 let s2 = Math.min(Math.max(parseFloat(result.score2) || 0, 0), 2.0);
                 let s3 = Math.min(Math.max(parseFloat(result.score3) || 0, 0), 4.0);
                 
+                // Làm tròn điểm theo nấc 0.25
                 s1 = Math.round(s1 * 4) / 4;
                 s2 = Math.round(s2 * 4) / 4;
                 s3 = Math.round(s3 * 4) / 4;
@@ -537,7 +544,8 @@ Output chuẩn JSON phải đúng y hệt mẫu này:
 
             } catch (error) {
                 overlay.style.display = 'none';
-                alert("Hệ thống AI đang quá tải hoặc phản hồi không đúng định dạng. Vui lòng thử nộp lại bài! Lỗi chi tiết: " + error.message);
+                console.error(error);
+                alert("Hệ thống AI đang quá tải hoặc phản hồi không đúng định dạng. Vui lòng thử nộp lại bài!\n\nChi tiết lỗi: " + error.message);
             }
         }
 
