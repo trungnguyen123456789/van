@@ -40,6 +40,8 @@
             --modal-bg: rgba(255, 255, 255, 0.95);
         }
 
+        * { box-sizing: border-box; }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color); color: var(--text-main);
@@ -55,7 +57,7 @@
             border-bottom: 1px solid var(--border-color);
             transition: 0.4s ease;
         }
-        .logo { font-size: 26px; font-weight: 900; color: var(--text-main); letter-spacing: 3px; }
+        .logo { font-size: 26px; font-weight: 900; color: var(--text-main); letter-spacing: 3px; text-decoration: none;}
         .logo span { color: var(--accent); }
         .top-menu { display: flex; align-items: center; gap: 15px; }
         
@@ -87,7 +89,7 @@
         .active-view { display: flex; }
 
         /* MENU CHỌN CHẾ ĐỘ */
-        #mainMenu { align-items: center; justify-content: center; padding: 20px; }
+        #mainMenu { align-items: center; justify-content: center; padding: 20px; overflow-y: auto;}
         .mode-container {
             background-color: var(--panel-bg); padding: 50px; border-radius: 15px; text-align: center; max-width: 650px; width: 100%;
             box-shadow: 0 15px 40px var(--shadow-color); border: 1px solid var(--border-color); transition: 0.4s ease;
@@ -127,12 +129,12 @@
         }
         .lit-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px var(--shadow-color); background: var(--bg-color); }
         .lit-textarea.medium { height: 120px; }
-        .lit-textarea.large { height: 350px; flex: 1; }
+        .lit-textarea.large { height: 300px; flex: 1; }
 
         .submit-btn {
             background-color: var(--gold); color: #fff; border: none; padding: 15px; border-radius: 5px;
             font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: auto;
-            letter-spacing: 1px; transition: 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            letter-spacing: 1px; transition: 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.5); width: 100%;
         }
         .submit-btn:hover { background-color: #e6a800; transform: scale(1.02);}
 
@@ -143,7 +145,7 @@
         }
         .workspace-bar button {
             background-color: transparent; color: var(--text-main); border: 1px solid var(--text-main); padding: 6px 15px;
-            border-radius: 5px; cursor: pointer; transition: 0.3s;
+            border-radius: 5px; cursor: pointer; transition: 0.3s; font-size: 14px;
         }
         .workspace-bar button:hover { background-color: var(--text-main); color: var(--panel-bg);}
 
@@ -189,18 +191,63 @@
             text-align: center;
         }
         .score-details { text-align: left; background: var(--box-bg); padding: 25px; border-radius: 8px; margin-bottom: 25px; border: 1px solid var(--border-color);}
-        .score-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 12px 0; font-size: 16px;}
+        .score-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-color); padding: 12px 0; font-size: 16px;}
         .solution-box { background: var(--box-bg); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--accent); text-align: left; line-height: 1.6; font-size: 15px;}
         
         .exam-passage { background-color: rgba(0,0,0,0.03); padding: 20px; border-left: 5px solid #555; margin-bottom: 20px; font-style: italic; border-radius: 4px; }
         .exam-question-list { padding-left: 20px; margin-top: 5px; margin-bottom: 20px;}
         .exam-question-list li { margin-bottom: 8px; }
+        
+        .barem-title { color: var(--gold); font-weight: bold; margin-top: 10px; margin-bottom: 5px; text-transform: uppercase; font-size: 14px;}
+        .barem-point { color: var(--accent); font-weight: bold;}
+
+        /* ========================================================
+           📱 RESPONSIVE CHO ĐIỆN THOẠI (MOBILE OPTIMIZATION)
+           ======================================================== */
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px; gap: 15px; }
+            .top-menu { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .logo { font-size: 24px; }
+            .theme-btn, .shop-btn { padding: 8px 15px; font-size: 13px; }
+            .gold-display { font-size: 14px; padding: 6px 15px; }
+            
+            .mode-container { padding: 30px 15px; }
+            .mode-container h2 { font-size: 24px; }
+            .mode-btn { font-size: 14px; padding: 15px 10px; }
+
+            .workspace-bar { flex-direction: column; gap: 12px; text-align: center; }
+            
+            /* Sắp xếp Không gian làm bài xếp dọc trên Mobile */
+            .workspace { 
+                display: block; /* Hủy Flex row để tránh bị bóp nghẹt */
+                overflow-y: auto; /* Cho phép cuộn toàn bộ khu vực workspace */
+                padding: 10px;
+            }
+            .exam-paper { 
+                width: 100%; 
+                margin-bottom: 15px; 
+                padding: 20px 15px; 
+                font-size: 16px; 
+                overflow-y: visible; /* Hủy thanh cuộn riêng */
+                max-height: none;
+            }
+            .answer-sheet { 
+                width: 100%; 
+                padding: 20px 15px; 
+                overflow-y: visible; /* Hủy thanh cuộn riêng */
+            }
+
+            .shop-items { grid-template-columns: 1fr; }
+            .modal-content { padding: 25px 15px; width: 95%; margin: 10px; }
+            .score-circle { width: 120px; height: 120px; font-size: 35px; }
+            .score-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">EDUVERSE <span>VĂN</span></div>
+        <a href="#" class="logo" onclick="goBackToMainMenu()">EDUVERSE <span>VĂN</span></a>
         <div class="top-menu">
             <button class="theme-btn" onclick="toggleTheme()">🌓 Giao Diện</button>
             <div class="gold-display"><span id="gold">2500</span> 🪙</div>
@@ -233,7 +280,7 @@
             <div class="exam-paper" id="examContent"></div>
 
             <div class="exam-paper loading-overlay" id="loadingScreen">
-                <h2 style="font-family: 'Segoe UI'; margin-top: 100px; color: var(--accent); letter-spacing: 2px;">ĐANG BIÊN SOẠN VĂN BẢN...</h2>
+                <h2 style="font-family: 'Segoe UI'; margin-top: 50px; color: var(--accent); letter-spacing: 2px;">ĐANG BIÊN SOẠN VĂN BẢN...</h2>
                 <p style="color: var(--text-main);">AI đang trích xuất ngữ liệu và thiết lập ma trận câu hỏi...</p>
                 <div style="font-size: 60px; margin-top: 40px; animation: spin 2s linear infinite;">📖</div>
             </div>
@@ -242,7 +289,7 @@
                 <div id="aiGradingOverlay">
                     <div class="ai-pulse"></div>
                     <h3 style="color: var(--gold); margin-top: 20px;">AI Giám Khảo Đang Đọc Bài...</h3>
-                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic;" id="aiStatusText">Đang phân tích lập luận, ưu nhược điểm...</p>
+                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic; font-size: 14px;" id="aiStatusText">Đang sử dụng Pollinations AI đối chiếu Barem chi tiết, chấm điểm khắt khe...</p>
                 </div>
                 <div id="answerFormArea" style="display: flex; flex-direction: column; flex: 1;"></div>
             </div>
@@ -278,9 +325,9 @@
                     Thưởng: <span id="rewardGold">+0</span> 🪙
                 </div>
 
-                <div style="display: flex; gap: 15px;">
-                    <button class="buy-btn" style="flex: 1; padding: 15px; font-size: 14px; background-color: var(--primary);" onclick="showSolutions()">Xem Gợi Ý Đáp Án Chuẩn</button>
-                    <button class="buy-btn" style="flex: 1; padding: 15px; font-size: 14px; background-color: var(--panel-bg); color: var(--text-main); border: 1px solid var(--text-main);" onclick="closeScoreBoard()">Về Sảnh</button>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="buy-btn" style="flex: 1; min-width: 200px; padding: 15px; font-size: 14px; background-color: var(--primary);" onclick="showSolutions()">Xem Gợi Ý Đáp Án & Barem</button>
+                    <button class="buy-btn" style="flex: 1; min-width: 200px; padding: 15px; font-size: 14px; background-color: var(--panel-bg); color: var(--text-main); border: 1px solid var(--text-main);" onclick="closeScoreBoard()">Về Sảnh</button>
                 </div>
             </div>
         </div>
@@ -289,8 +336,8 @@
     <div id="solutionModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeSolutionBoard()">&times;</span>
-            <h2 style="margin-top: 0; color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">GỢI Ý LÀM BÀI CHUẨN BAREM</h2>
-            <div id="solutionContent" style="margin-top: 20px; font-size: 16px;"></div>
+            <h2 style="margin-top: 0; color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">HƯỚNG DẪN CHẤM & BAREM CHI TIẾT</h2>
+            <div id="solutionContent" style="margin-top: 20px; font-size: 15px;"></div>
         </div>
     </div>
 
@@ -359,86 +406,69 @@
             }
         }
 
-        // =========================================================================
-        // TÍCH HỢP SẴN API KEY ĐỂ AI CHẤM BÀI TRỰC TIẾP
-        // =========================================================================
+        // KẾT NỐI MÁY CHẤM AI TỰ ĐỘNG - POLLINATIONS.AI (Miễn phí)
         async function submitExam() {
             let p1Text = document.getElementById('litAns1').value.trim();
             let p2Text = document.getElementById('litAns2').value.trim();
             let p3Text = document.getElementById('litAns3').value.trim();
             
             if (p1Text.length < 10 && p2Text.length < 10 && p3Text.length < 10) {
-                alert("Vui lòng làm bài trước khi nộp!");
-                return;
-            }
-
-            // MOCK KEY ẢO: AIzaSy_VUI_LONG_THAY_BANG_KEY_THAT_CUA_BAN_DE_CHAM_BAI
-            // HƯỚNG DẪN: Lấy key miễn phí tại aistudio.google.com và dán vào biến bên dưới
-            const apiKey = "AIzaSyAPKgrVnFK9JLKbvsINFBt2bxcsbokn7sI";
-            
-            if (apiKey.startsWith("AIzaSyCjtWdciiD")) {
-                alert("Đây là mã nguồn dùng API Key ảo. Hãy mở code, xóa dòng 'AIzaSy_VUI_LONG...' và điền API Key thật của bạn lấy từ Google AI Studio để trải nghiệm tính năng chấm bài này nhé!");
+                alert("Vui lòng làm bài đầy đủ trước khi nộp!");
                 return;
             }
 
             let overlay = document.getElementById('aiGradingOverlay');
             overlay.style.display = 'flex';
             
-            // Xây dựng Prompt cho AI Giám Khảo Khắt Khe
-            let promptText = `
-Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm và sắc sảo.
-Hãy chấm bài làm của học sinh dựa trên phần Đáp án gợi ý. 
+            // Lược bỏ bớt HTML tags trong barem để đưa vào prompt cho gọn nhẹ
+            let plainBarem = currentAnswerKey.explanations.replace(/<[^>]*>?/gm, '');
 
-QUY TẮC CHẤM ĐIỂM (TUYỆT ĐỐI KHÔNG VƯỢT QUÁ KHUNG ĐIỂM NÀY):
-- Điểm Đọc hiểu (score1): Tối đa 4.0
-- Điểm Nghị luận Xã hội (score2): Tối đa 2.0
-- Điểm Nghị luận Văn học (score3): Tối đa 4.0
-LƯU Ý QUAN TRỌNG: Hãy chấm CỰC KỲ KHẮT KHE. Nếu học sinh viết quá ngắn, viết lạc đề, hoặc không trả lời trúng trọng tâm, hãy trừ điểm nặng hoặc cho 0 điểm. Tránh việc cho điểm tối đa nếu bài làm không thực sự xuất sắc.
+            let promptText = `Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm, bám sát từng barem điểm 0.25đ.
+Hãy chấm bài làm của học sinh dựa trên Barem chuẩn bên dưới. ĐÂY LÀ YÊU CẦU BẮT BUỘC:
+- Điểm Đọc hiểu (score1): KHÔNG ĐƯỢC VƯỢT QUÁ 4.0
+- Điểm Nghị luận Xã hội (score2): KHÔNG ĐƯỢC VƯỢT QUÁ 2.0
+- Điểm Nghị luận Văn học (score3): KHÔNG ĐƯỢC VƯỢT QUÁ 4.0
+- Nguyên tắc: Chấm CỰC KỲ KHẮT KHE. Nếu học sinh viết lan man, lạc đề, chép lại đề, hoặc quá ngắn, HÃY CHO 0 ĐIỂM HOẶC TRỪ NẶNG. CHỈ TRẢ VỀ ĐỊNH DẠNG JSON, KHÔNG DÙNG MARKDOWN, KHÔNG CÓ TEXT NÀO KHÁC BÊN NGOÀI.
 
-Dưới đây là Đáp án chuẩn/Gợi ý:
-${currentAnswerKey.explanations}
+BAREM CHUẨN CỦA BỘ GIÁO DỤC:
+${plainBarem}
 
-Dưới đây là Bài làm của học sinh:
-- Phần I (Đọc hiểu): ${p1Text || "Không làm"}
-- Phần II Câu 1 (Nghị luận xã hội): ${p2Text || "Không làm"}
-- Phần II Câu 2 (Nghị luận văn học): ${p3Text || "Không làm"}
+BÀI LÀM CỦA HỌC SINH:
+Phần I (Đọc hiểu): ${p1Text || "Không làm"}
+Phần II Câu 1 (Nghị luận xã hội): ${p2Text || "Không làm"}
+Phần II Câu 2 (Nghị luận văn học): ${p3Text || "Không làm"}
 
-Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG thêm markdown \`\`\`json hay bất kỳ text nào nằm ngoài ngoặc {}):
+Output chuẩn JSON phải đúng y hệt mẫu này:
 {
-  "score1": [điểm phần I, kiểu số thực],
-  "score2": [điểm phần II câu 1, kiểu số thực],
-  "score3": [điểm phần II câu 2, kiểu số thực],
-  "summary": "[Tóm tắt ngắn gọn 1-2 câu về nội dung bài làm của học sinh]",
-  "pros": "[Chỉ ra những ưu điểm trong bài làm]",
-  "cons": "[Chỉ rõ các lỗi sai, nhược điểm, hoặc việc lạc đề]",
-  "comment": "[Nhận xét tổng quan và lời khuyên]"
+  "score1": 0.0,
+  "score2": 0.0,
+  "score3": 0.0,
+  "summary": "[Tóm tắt 1 câu nội dung bài làm của học sinh]",
+  "pros": "[Chỉ ra ưu điểm cụ thể trong cách hành văn, lập luận]",
+  "cons": "[Chỉ rõ lỗi sai kiến thức, lạc đề, thiếu ý so với barem]",
+  "comment": "[Nhận xét tổng quát và Lời khuyên]"
 }`;
 
             try {
-                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: promptText }] }],
-                        generationConfig: { response_mime_type: "application/json" }
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error("Lỗi kết nối đến máy chủ AI.");
+                const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(promptText)}`);
+                if (!res.ok) throw new Error("Lỗi kết nối máy chủ AI.");
+                
+                const aiResponse = await res.text();
+                
+                let jsonString = aiResponse;
+                const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    jsonString = jsonMatch[0];
                 }
 
-                const data = await response.json();
-                let resultText = data.candidates[0].content.parts[0].text;
-                
-                const result = JSON.parse(resultText);
+                const result = JSON.parse(jsonString);
 
-                // Ép điểm không vượt quá khung tối đa (Đề phòng AI sinh nhầm)
+                // Khóa trần điểm: Giới hạn tuyệt đối cho các mức điểm để không bị vượt
                 let s1 = Math.min(Math.max(parseFloat(result.score1) || 0, 0), 4.0);
                 let s2 = Math.min(Math.max(parseFloat(result.score2) || 0, 0), 2.0);
                 let s3 = Math.min(Math.max(parseFloat(result.score3) || 0, 0), 4.0);
                 
-                // Làm tròn đến 0.25
+                // Làm tròn bước 0.25 giống giám khảo thật
                 s1 = Math.round(s1 * 4) / 4;
                 s2 = Math.round(s2 * 4) / 4;
                 s3 = Math.round(s3 * 4) / 4;
@@ -472,7 +502,7 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
 
             } catch (error) {
                 overlay.style.display = 'none';
-                alert("Lỗi chấm bài: " + error.message + "\nHãy kiểm tra lại API Key trong code.");
+                alert("Hệ thống AI đang quá tải hoặc phản hồi không đúng định dạng. Vui lòng thử nộp lại bài! Lỗi chi tiết: " + error.message);
             }
         }
 
@@ -486,7 +516,7 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
         }
 
         // =========================================================================
-        // DATA ĐỀ THI NGỮ VĂN
+        // DATA ĐỀ THI NGỮ VĂN (THPTQG 2025)
         // =========================================================================
         function getTHPTLiteratureExamHTML() {
             return `
@@ -536,16 +566,50 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
 
         function getTHPTLiteratureAnswers() {
             return `
-- Phần I (Đọc hiểu):
-  + Câu 1: Ngôi kể thứ ba.
-  + Câu 2: Quê hương của Lê gắn với sông Lam, quê hương của Sơn gắn với sông Hồng.
-  + Câu 3: Tác dụng của so sánh: Gợi hình ảnh cụ thể, sinh động về sự lớn mạnh của đại đội pháo. Thể hiện sự gắn bó keo sơn của những người lính; nay vì nhiệm vụ bảo vệ Tổ quốc mà phải tách ra nhưng gốc rễ tình đồng chí vẫn vững chắc.
-  + Câu 4: Khắc họa sâu sắc tình đồng đội đồng cam cộng khổ (chia nhau tấm giáp, tấm áo) và sự gắn kết lý tưởng cao đẹp: bảo vệ bầu trời Tổ quốc. 
-  + Câu 5: Cả hai ngữ liệu đều thể hiện sự gắn bó sâu nặng của con người với mảnh đất mà mình từng sống, chiến đấu. Mảnh đất vô tri mang đậm dấu ấn kỷ niệm đã hóa thành máu thịt, tâm hồn.
-
-- Phần II Câu 1 (NLXH): Cần nêu bật tình cảm của Lê dành cho Sơn: sự tin tưởng tuyệt đối vào khả năng bảo vệ quê hương của Sơn; tình đồng chí thân thiết nhất trong đời lính; sự thấu hiểu, đồng cảm.
-
-- Phần II Câu 2 (NLVH): Cần giải thích "vùng trời quê hương" (nơi chôn nhau cắt rốn) và "bầu trời Tổ quốc" (lãnh thổ quốc gia). Bàn luận: Dù xuất thân từ đâu, người lính đều sẵn sàng gác tình riêng, chiến đấu bảo vệ mảnh đất của đồng đội cũng như quê hương mình. Tình yêu nước xóa nhòa ranh giới vùng miền, tạo sức mạnh đoàn kết.
+                <div class="solution-box">
+                    <div class="barem-title">I. PHẦN ĐỌC HIỂU (4.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">Câu 1 (0.5đ):</span> Nêu đúng ngôi kể: Ngôi thứ ba (0.5đ). Trả lời sai các ngôi khác (0đ).</li>
+                        <li><span class="barem-point">Câu 2 (0.5đ):</span> Chỉ ra đúng 2 dòng sông: Sông Lam (quê Lê) và Sông Hồng (quê Sơn) (0.5đ). Chỉ nêu được 1 dòng sông (0.25đ).</li>
+                        <li><span class="barem-point">Câu 3 (1.0đ):</span> 
+                            <br>- Chỉ ra được biện pháp so sánh: đại đội pháo - gốc cây đã lớn... (0.25đ).
+                            <br>- Nêu tác dụng (0.75đ): Gợi hình ảnh cụ thể, sinh động về sự lớn mạnh của đại đội pháo. Thể hiện sự gắn bó keo sơn, chung nguồn cội của những người lính; nay vì nhiệm vụ bảo vệ Tổ quốc mà phải tách ra (tỏa ra thành hai nhánh) nhưng gốc rễ tình đồng chí vẫn vững chắc.
+                        </li>
+                        <li><span class="barem-point">Câu 4 (1.0đ):</span> 
+                            <br>- Thể hiện sự đồng cam cộng khổ, chia ngọt sẻ bùi trong gian khó (0.5đ).
+                            <br>- Khẳng định lý tưởng chung cao đẹp là bảo vệ bầu trời Tổ quốc; làm nổi bật tình đồng chí đồng đội thiêng liêng (0.5đ).
+                        </li>
+                        <li><span class="barem-point">Câu 5 (1.0đ):</span> Nêu được sự tương đồng (1.0đ): Cả hai đều thể hiện sự gắn bó sâu nặng của con người với mảnh đất mà mình từng sống, từng chiến đấu. Mảnh đất vô tri qua thời gian gắn bó, mang đậm dấu ấn kỷ niệm đã hóa thành một phần máu thịt, tâm hồn con người. Trả lời chung chung (0.5đ).
+                        </li>
+                    </ul>
+                </div>
+                <div class="solution-box">
+                    <div class="barem-title">II. PHẦN VIẾT (6.0 điểm)</div>
+                    <div class="barem-title">Câu 1. Nghị luận xã hội (2.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">a. Đảm bảo yêu cầu hình thức (0.25đ):</span> Viết đúng cấu trúc 1 đoạn văn, dung lượng khoảng 200 chữ.</li>
+                        <li><span class="barem-point">b. Xác định đúng vấn đề (0.25đ):</span> Tình cảm của Lê dành cho Sơn.</li>
+                        <li><span class="barem-point">c. Triển khai vấn đề (1.0đ):</span> 
+                            <br>- Tin tưởng tuyệt đối vào người đồng đội (tin Sơn sẽ bảo vệ quê hương mình).
+                            <br>- Gắn bó, coi Sơn như đồng chí thân thiết nhất trong đời lính.
+                            <br>- Thấu hiểu, đồng cảm, luôn nhớ về bạn dù chiến đấu ở hai vùng trời khác nhau.
+                        </li>
+                        <li><span class="barem-point">d. Chính tả, ngữ pháp (0.25đ).</span></li>
+                        <li><span class="barem-point">e. Sáng tạo (0.25đ):</span> Cách diễn đạt mới mẻ, suy nghĩ sâu sắc.</li>
+                    </ul>
+                    <div class="barem-title">Câu 2. Nghị luận văn học (4.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">a. Đảm bảo cấu trúc bài văn (0.25đ):</span> Đầy đủ Mở - Thân - Kết.</li>
+                        <li><span class="barem-point">b. Xác định đúng vấn đề nghị luận (0.5đ):</span> "Vùng trời quê hương nào cũng là bầu trời Tổ quốc" qua tác phẩm và liên hệ tuổi trẻ.</li>
+                        <li><span class="barem-point">c. Triển khai vấn đề (2.5đ):</span>
+                            <br>- Giải thích khái niệm (0.5đ): "Vùng trời quê hương" là nơi chôn nhau cắt rốn hẹp; "Bầu trời Tổ quốc" là toàn vẹn lãnh thổ quốc gia thiêng liêng.
+                            <br>- Phân tích, bình luận qua ngữ liệu (1.0đ): Tình yêu quê hương nhỏ bé hòa quyện vào tình yêu Tổ quốc rộng lớn. Những người lính gác tình riêng, sẵn sàng chiến đấu bảo vệ quê hương của đồng đội như quê hương mình. Tạo ra khối đại đoàn kết dân tộc.
+                            <br>- Liên hệ thực tiễn đất nước hiện nay (1.0đ): Trách nhiệm của thế hệ trẻ trong công cuộc bảo vệ, xây dựng và phát triển Tổ quốc toàn vẹn. Phê phán lối sống ích kỷ, cục bộ vùng miền.
+                        </li>
+                        <li><span class="barem-point">d. Chính tả, dùng từ, đặt câu (0.25đ).</span></li>
+                        <li><span class="barem-point">e. Sáng tạo (0.5đ):</span> Lập luận sắc bén, văn phong giàu cảm xúc, có góc nhìn độc đáo, trích dẫn văn học phù hợp.</li>
+                    </ul>
+                </div>
             `;
         }
 
@@ -560,12 +624,14 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
                 {
                     type: "Nghị luận văn học", title: "BÀI ĐỌC: NHÀ GIẢ KIM (Paulo Coelho)",
                     text: `Trong đêm đen của sa mạc, nơi chỉ có tiếng gió thổi qua những cồn cát vĩnh cửu, chàng trai chăn cừu Santiago ngồi bên cạnh nhà giả kim, tâm hồn trĩu nặng những nỗi sợ hãi. Chàng đã rời bỏ quê hương Tây Ban Nha, rời bỏ đàn cừu thân thuộc để đi tìm kho báu tại Kim tự tháp Ai Cập. "Trái tim tôi sợ sẽ phải đau khổ," chàng thú nhận. Nhà giả kim nhìn vào đôi mắt chàng, đôi mắt chứa đựng cả sự thông thái lẫn sự khắc nghiệt của sa mạc, và đáp: "Hãy bảo nó rằng nỗi sợ đau khổ còn tồi tệ hơn chính sự đau khổ. Và không trái tim nào phải khổ đau khi nó đi tìm kiếm những giấc mơ, vì mỗi giây phút tìm kiếm là một giây phút gặp gỡ Thượng đế và Vĩnh cửu." Đây không chỉ là sự an ủi, nó là chìa khóa mở ra cánh cửa của "Tâm linh Vũ trụ". "Khi ta thiết tha muốn một điều gì đó, cả vũ trụ sẽ hợp sức giúp ta đạt được nó." Kho báu không chỉ là vàng bạc dưới chân Kim tự tháp, mà chính là những bài học về sự kết nối giữa trái tim người và tâm hồn vạn vật.`,
-                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, Santiago đã thú nhận điều gì với nhà giả kim?`, q3: `Phân tích ý nghĩa của câu nói: "Khi ta thiết tha muốn một điều gì đó, cả vũ trụ sẽ hợp sức giúp ta đạt được nó."`, q4: `Anh/chị hiểu như thế nào về nhận định "nỗi sợ đau khổ còn tồi tệ hơn chính sự đau khổ"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về tầm quan trọng của việc <b>kiên định theo đuổi "Vận mệnh cá nhân" (ước mơ)</b> của mỗi người.`, nlvh: `Từ văn bản trên, anh/chị hãy viết bài văn (khoảng 600 chữ) phân tích triết lý nhân sinh sâu sắc về sự trưởng thành của con người qua những thử thách trên hành trình tìm kiếm kho báu cuộc đời.`
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, Santiago đã thú nhận điều gì với nhà giả kim?`, q3: `Phân tích ý nghĩa của câu nói: "Khi ta thiết tha muốn một điều gì đó, cả vũ trụ sẽ hợp sức giúp ta đạt được nó."`, q4: `Anh/chị hiểu như thế nào về nhận định "nỗi sợ đau khổ còn tồi tệ hơn chính sự đau khổ"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về tầm quan trọng của việc <b>kiên định theo đuổi "Vận mệnh cá nhân" (ước mơ)</b> của mỗi người.`, nlvh: `Từ văn bản trên, anh/chị hãy viết bài văn (khoảng 600 chữ) phân tích triết lý nhân sinh sâu sắc về sự trưởng thành của con người qua những thử thách trên hành trình tìm kiếm kho báu cuộc đời.`,
+                    kwType: 'Tự sự', kwQ2: 'sợ sẽ phải đau khổ', theme: 'ước mơ, vận mệnh, kiên định'
                 },
                 {
                     type: "Nghị luận văn học", title: "BÀI ĐỌC: HOÀNG TỬ BÉ (Antoine de Saint-Exupéry)",
                     text: `Giữa sa mạc Sahara mênh mông, sau khi rơi xuống từ bầu trời, người phi công gặp gỡ một cậu bé kỳ lạ đến từ tiểu hành tinh B-612. Hoàng tử bé đã đi qua nhiều hành tinh, gặp nhiều "người lớn" kỳ quặc trước khi đặt chân xuống Trái đất và gặp con cáo. Chính tại đây, một trong những triết lý đẹp nhất về tình người đã ra đời. Con cáo nói với hoàng tử: "Hiện nay, đối với tớ, cậu chỉ là một cậu bé giống như trăm nghìn cậu bé khác. Và tớ không cần gì ở cậu. Và cậu cũng không cần gì ở tớ. Đối với cậu, tớ chỉ là một con cáo giống như trăm nghìn con cáo khác. Nhưng, nếu cậu cảm hóa tớ, đôi bên sẽ cần đến nhau. Đối với tớ, cậu sẽ là duy nhất trên đời. Đối với cậu, tớ sẽ là duy nhất trên đời..." Trước khi chia tay, con cáo tặng hoàng tử một bí mật: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được." Đây là lời nhắc nhở rằng những giá trị quan trọng nhất như tình yêu, lòng trắc ẩn và sự gắn kết không thể đo lường bằng vật chất.`,
-                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo con cáo, điều gì sẽ xảy ra nếu hoàng tử bé "cảm hóa" nó?`, q3: `Anh/chị hiểu thế nào về khái niệm "cảm hóa" được nhắc đến trong đoạn trích?`, q4: `Phân tích ý nghĩa câu: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được."`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự gắn kết và tình yêu thương</b> trong một thế giới vội vã.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích triết lý sâu sắc về tình bạn và trách nhiệm của con người đối với những gì mình đã yêu thương, gắn bó.`
+                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo con cáo, điều gì sẽ xảy ra nếu hoàng tử bé "cảm hóa" nó?`, q3: `Anh/chị hiểu thế nào về khái niệm "cảm hóa" được nhắc đến trong đoạn trích?`, q4: `Phân tích ý nghĩa câu: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được."`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự gắn kết và tình yêu thương</b> trong một thế giới vội vã.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích triết lý sâu sắc về tình bạn và trách nhiệm của con người đối với những gì mình đã yêu thương, gắn bó.`,
+                    kwType: 'Tự sự', kwQ2: 'sẽ cần đến nhau, duy nhất trên đời', theme: 'cảm hóa, gắn kết, yêu thương, trách nhiệm'
                 }
             ];
 
@@ -573,17 +639,20 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
                 {
                     type: "Nghị luận", title: "BÀI ĐỌC: TUỔI TRẺ VÀ KHÁT VỌNG",
                     text: `Tuổi trẻ là đặc ân vô giá của tạo hóa ban cho mỗi người. Thế nhưng, tuổi trẻ không phải là một viên kim cương vĩnh cửu để ta cất vào rương sắt và ngồi ngắm nghía. Nó là một tảng băng đang tan chảy. Nếu bạn không sử dụng nó để tưới mát cho những cánh đồng khát khao, để hòa mình vào dòng sông của những cống hiến, nó sẽ bốc hơi và biến mất không để lại dấu vết. Nhiều người trẻ hôm nay đang sống như thể họ có một nguồn năng lượng vô tận, họ hoang phí thời gian vào những cuộc vui vô bổ, những màn hình điện thoại sáng rực trong đêm thâu. Họ quên mất rằng, khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa. Hãy thức dậy, hãy xỏ giày vào và chạy về phía mặt trời. Đất nước này, thế giới này đang cần những đôi tay rắn rỏi và những trái tim nồng nhiệt của các bạn.`,
-                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo tác giả, nếu không sử dụng tuổi trẻ để cống hiến thì điều gì sẽ xảy ra?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Nó là một tảng băng đang tan chảy".`, q4: `Anh/chị hiểu như thế nào về câu nói: "khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>ý nghĩa của việc trân trọng thời gian tuổi trẻ</b>.`, nlvh: `Viết bài văn (khoảng 600 chữ) luận bàn về vai trò của khát vọng cống hiến đối với thế hệ thanh niên hiện nay.`
+                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo tác giả, nếu không sử dụng tuổi trẻ để cống hiến thì điều gì sẽ xảy ra?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Nó là một tảng băng đang tan chảy".`, q4: `Anh/chị hiểu như thế nào về câu nói: "khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>ý nghĩa của việc trân trọng thời gian tuổi trẻ</b>.`, nlvh: `Viết bài văn (khoảng 600 chữ) luận bàn về vai trò của khát vọng cống hiến đối với thế hệ thanh niên hiện nay.`,
+                    kwType: 'Nghị luận', kwQ2: 'bốc hơi và biến mất', theme: 'tuổi trẻ, cống hiến, hoài phí thời gian'
                 },
                 {
                     type: "Tự sự", title: "BÀI ĐỌC: YOUR NAME (KIMI NO NA WA)",
                     text: `Mitsuha, một cô gái sống ở một thị trấn nhỏ hẻo lánh, luôn cảm thấy cuộc sống của mình thật tẻ nhạt. Cô ước được sống ở Tokyo, nơi có những ánh đèn rực rỡ. Còn Taki, một chàng trai sống ở Tokyo, lại mong muốn có một cuộc sống yên bình. Một ngày nọ, họ thức dậy và phát hiện rằng họ đã hoán đổi cơ thể cho nhau. Họ sống cuộc sống của nhau, đối mặt với những thử thách và cảm nhận những gì mà người kia đang trải qua. Nhưng khi họ cố gắng gặp nhau trong thế giới thực, mọi thứ lại trở nên phức tạp. Thì ra, thời gian của họ không hề đồng bộ, và những gì họ đang trải qua chỉ là những ký tự bị lãng quên của một vụ thiên thạch khổng lồ đã tàn phá thị trấn của Mitsuha. Câu chuyện của họ là một phép ẩn dụ về thời gian và ký ức, về tình yêu vượt qua mọi rào cản của không gian và thời gian, về việc tìm thấy một phần của bản thân trong người khác dù chỉ là trong một khoảnh khắc ngắn ngủi.`,
-                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, điều gì đã tàn phá thị trấn của Mitsuha?`, q3: `Chỉ ra và nêu tác dụng của phép liệt kê trong câu cuối đoạn trích.`, q4: `Chi tiết "thời gian của họ không hề đồng bộ" mang ý nghĩa gì trong việc thể hiện thông điệp tác phẩm?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự kết nối, thấu cảm</b> giữa những người xa lạ trong xã hội.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của khát vọng kết nối và sức mạnh vượt qua nghịch cảnh không gian - thời gian.`
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, điều gì đã tàn phá thị trấn của Mitsuha?`, q3: `Chỉ ra và nêu tác dụng của phép liệt kê trong câu cuối đoạn trích.`, q4: `Chi tiết "thời gian của họ không hề đồng bộ" mang ý nghĩa gì trong việc thể hiện thông điệp tác phẩm?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự kết nối, thấu cảm</b> giữa những người xa lạ trong xã hội.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của khát vọng kết nối và sức mạnh vượt qua nghịch cảnh không gian - thời gian.`,
+                    kwType: 'Tự sự', kwQ2: 'vụ thiên thạch khổng lồ', theme: 'kết nối, thấu cảm, vượt qua nghịch cảnh'
                 },
                 {
                     type: "Thơ", title: "BÀI ĐỌC: KHI MẶT TRỜI LẶN LẦN CUỐI",
                     text: `Mặt trời không phải là ánh sáng,<br>Mà là một bóng ma giấu mặt,<br>Nó lặng lẽ cười, để lại tàn dư<br>Là những cơn gió vô hình, quẩn quanh trong không gian.<br><br>Mặt trời lặn, nhưng không phải để ngủ,<br>Nó rời đi, để lại chúng ta, mơ hồ trong vệt sáng.<br>Tôi đứng đó, giữa cơn mưa hư vô,<br>Mọi giọt nước đều là những ký ức mờ nhạt,<br>Lâu dần, chúng sẽ tan biến vào trong hư không.<br><br>Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?<br>Từng khoảnh khắc trôi qua, như thể mặt trời chưa bao giờ lên,<br>Chỉ có bóng tối, luôn là bạn đồng hành trung thành.`,
-                    q1: `Xác định thể thơ được sử dụng trong văn bản.`, q2: `Theo đoạn thơ, mặt trời lặn để lại "tàn dư" là gì?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Mọi giọt nước đều là những ký ức mờ nhạt".`, q4: `Câu hỏi tu từ "Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?" thể hiện tâm trạng gì của nhân vật trữ tình?`, nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về việc con người cần làm gì để <b>tránh sống hoài, sống phí (sự lặp lại)</b> trong kiếp nhân sinh hữu hạn.`, nlvh: `Từ bài thơ trên, hãy viết bài văn (khoảng 600 chữ) phân tích tâm trạng chới với, mơ hồ của con người trước sự chảy trôi vô tình của thời gian.`
+                    q1: `Xác định thể thơ được sử dụng trong văn bản.`, q2: `Theo đoạn thơ, mặt trời lặn để lại "tàn dư" là gì?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Mọi giọt nước đều là những ký ức mờ nhạt".`, q4: `Câu hỏi tu từ "Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?" thể hiện tâm trạng gì của nhân vật trữ tình?`, nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về việc con người cần làm gì để <b>tránh sống hoài, sống phí (sự lặp lại)</b> trong kiếp nhân sinh hữu hạn.`, nlvh: `Từ bài thơ trên, hãy viết bài văn (khoảng 600 chữ) phân tích tâm trạng chới với, mơ hồ của con người trước sự chảy trôi vô tình của thời gian.`,
+                    kwType: 'Thơ tự do', kwQ2: 'những cơn gió vô hình', theme: 'sống hoài phí, thời gian hữu hạn'
                 }
             ];
 
@@ -614,10 +683,33 @@ Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG th�
             `;
 
             let sol = `
-                Yêu cầu AI phân tích bài làm dựa trên ngữ liệu: ${topic.title}
-                - Phần Đọc Hiểu: Xem xét khả năng trả lời đúng trọng tâm.
-                - Phần NLXH: Đánh giá tư duy phản biện, lập luận sắc bén.
-                - Phần NLVH: Xem xét khả năng phân tích nghệ thuật, cảm thụ văn chương, bám sát văn bản.
+                <div class="solution-box">
+                    <div class="barem-title">I. PHẦN ĐỌC HIỂU (4.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">Câu 1 (0.5đ):</span> Gọi đúng tên: ${topic.kwType} (0.5đ). Sai tên phương thức/thể loại (0đ).</li>
+                        <li><span class="barem-point">Câu 2 (0.5đ):</span> Trích xuất đúng thông tin trong văn bản: "${topic.kwQ2}" (0.5đ). Sai sót trừ (0.25đ).</li>
+                        <li><span class="barem-point">Câu 3 (1.0đ):</span> Gọi đúng tên biện pháp tu từ/nghệ thuật (0.5đ). Phân tích được tác dụng gợi hình, gợi cảm, nhấn mạnh thông điệp của đoạn (0.5đ).</li>
+                        <li><span class="barem-point">Câu 4 (1.0đ):</span> Giải thích lớp nghĩa đen bề mặt (0.5đ) và lớp nghĩa bóng sâu xa của câu nói/chi tiết (0.5đ).</li>
+                        <li><span class="barem-point">Câu 5 (1.0đ):</span> Nêu được bài học rõ ràng, thiết thực (0.5đ). Lý giải sự lựa chọn một cách logic, phù hợp chuẩn mực đạo đức (0.5đ).</li>
+                    </ul>
+                </div>
+                <div class="solution-box">
+                    <div class="barem-title">II. PHẦN VIẾT (6.0 điểm)</div>
+                    <div class="barem-title">Câu 1. Nghị luận xã hội (2.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">a. Hình thức (0.25đ):</span> Cấu trúc đoạn văn, khoảng 200 chữ.</li>
+                        <li><span class="barem-point">b. Vấn đề nghị luận (0.25đ):</span> Đúng trọng tâm yêu cầu đề.</li>
+                        <li><span class="barem-point">c. Triển khai (1.0đ):</span> Giải thích vấn đề; Phân tích/Bàn luận xoay quanh các từ khóa [${topic.theme}]; Dẫn chứng thực tế; Bài học nhận thức & hành động.</li>
+                        <li><span class="barem-point">d. Sáng tạo & Chính tả (0.5đ):</span> Lập luận sắc sảo, không sai lỗi chính tả.</li>
+                    </ul>
+                    <div class="barem-title">Câu 2. Nghị luận văn học (4.0 điểm)</div>
+                    <ul>
+                        <li><span class="barem-point">a. Hình thức (0.25đ):</span> Bài văn hoàn chỉnh 3 phần (Mở-Thân-Kết).</li>
+                        <li><span class="barem-point">b. Vấn đề nghị luận (0.5đ):</span> Nêu bật được luận đề yêu cầu.</li>
+                        <li><span class="barem-point">c. Triển khai phân tích (2.5đ):</span> Bám sát chi tiết/từ ngữ/hình ảnh trong đoạn trích để làm nổi bật chủ đề [${topic.theme}]. Đánh giá được đặc sắc nghệ thuật của văn bản.</li>
+                        <li><span class="barem-point">d. Chính tả, ngữ pháp, sáng tạo (0.75đ):</span> Mở rộng liên hệ văn học, cảm nhận cá nhân sâu sắc, từ ngữ tinh tế.</li>
+                    </ul>
+                </div>
             `;
 
             return { html: html, explanations: sol };
