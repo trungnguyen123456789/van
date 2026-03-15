@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduVerse - Lò Luyện Ngữ Văn AI</title>
+
+    <style>
+        /* CHẾ ĐỘ TỐI (DARK MODE - MẶC ĐỊNH) */
+        :root {
+            --bg-color: #0b0c10; 
+            --panel-bg: #1f2833; 
+            --primary: #8e44ad; 
+            --accent: #e056fd; 
+            --gold: #ffd700; 
+            --text-main: #dfdfe2;
+            --text-paper: #0b0c10; 
+            --paper-bg: #fdfbf7;
+            --border-color: rgba(224, 86, 253, 0.3);
+            --shadow-color: rgba(224, 86, 253, 0.2);
+            --input-bg: rgba(0,0,0,0.5);
+            --box-bg: rgba(0,0,0,0.4);
+            --modal-bg: rgba(11, 12, 16, 0.95);
+        }
+
+        /* CHẾ ĐỘ SÁNG (LIGHT MODE) */
+        body.light-mode {
+            --bg-color: #f5f6fa; 
+            --panel-bg: #ffffff; 
+            --primary: #6c5ce7;
+            --accent: #d63031; 
+            --gold: #e67e22; 
+            --text-main: #2d3436;
+            --text-paper: #2d3436; 
+            --paper-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.15);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --input-bg: #fdfdfd;
+            --box-bg: #f1f2f6;
+            --modal-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color); color: var(--text-main);
+            margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- GLOBAL HEADER --- */
+        header {
+            background-color: var(--panel-bg); padding: 15px 40px; display: flex;
+            justify-content: space-between; align-items: center; 
+            box-shadow: 0 4px 15px var(--shadow-color); z-index: 10;
+            border-bottom: 1px solid var(--border-color);
+            transition: 0.4s ease;
+        }
+        .logo { font-size: 26px; font-weight: 900; color: var(--text-main); letter-spacing: 3px; }
+        .logo span { color: var(--accent); }
+        .top-menu { display: flex; align-items: center; gap: 15px; }
+        
+        .theme-btn {
+            background-color: var(--box-bg); color: var(--text-main); border: 1px solid var(--border-color);
+            padding: 8px 15px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.3s;
+            font-size: 14px;
+        }
+        .theme-btn:hover { background-color: var(--primary); color: white; }
+
+        .gold-display {
+            background-color: rgba(255, 215, 0, 0.1); padding: 8px 20px; border-radius: 25px;
+            color: var(--gold); font-weight: bold; font-size: 16px; border: 1px solid var(--gold);
+        }
+        .shop-btn {
+            background-color: transparent; color: var(--accent); border: 2px solid var(--accent); 
+            padding: 8px 20px; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 14px; 
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .shop-btn:hover { background-color: var(--accent); color: #fff; }
+        .user-profile { font-weight: bold; display: flex; align-items: center; gap: 10px; color: var(--text-main); }
+        .avatar-circle {
+            width: 40px; height: 40px; background-color: var(--box-bg); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; font-size: 20px; border: 2px solid var(--primary);
+        }
+
+        /* --- CÁC MÀN HÌNH --- */
+        .view-section { flex: 1; display: none; flex-direction: column; width: 100%; height: 100%; }
+        .active-view { display: flex; }
+
+        /* MENU CHỌN CHẾ ĐỘ */
+        #mainMenu { align-items: center; justify-content: center; padding: 20px; }
+        .mode-container {
+            background-color: var(--panel-bg); padding: 50px; border-radius: 15px; text-align: center; max-width: 650px; width: 100%;
+            box-shadow: 0 15px 40px var(--shadow-color); border: 1px solid var(--border-color); transition: 0.4s ease;
+        }
+        .mode-btn {
+            background-color: var(--bg-color); color: var(--text-main); border: 1px solid var(--primary); padding: 20px 20px;
+            border-radius: 8px; width: 100%; font-size: 18px; font-weight: bold; margin-bottom: 20px; cursor: pointer; transition: 0.4s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .mode-btn:hover { background-color: var(--primary); color: white; transform: translateY(-3px); box-shadow: 0 10px 20px var(--shadow-color); border-color: var(--accent);}
+        .ai-btn { border-color: var(--gold); color: var(--gold); position: relative; overflow: hidden; }
+        .ai-btn:hover { background-color: var(--gold); color: white; }
+        .ai-btn-classic { border-color: #2ecc71; color: #2ecc71; position: relative; overflow: hidden; }
+        .ai-btn-classic:hover { background-color: #2ecc71; color: white; }
+
+        /* KHÔNG GIAN LÀM BÀI */
+        .workspace { display: flex; flex: 1; padding: 20px; gap: 20px; overflow: hidden; background-color: var(--bg-color); transition: 0.4s ease;}
+        .exam-paper {
+            flex: 1.2; background-color: var(--paper-bg); color: var(--text-paper); padding: 40px; border-radius: 8px;
+            overflow-y: auto; box-shadow: inset 0 0 20px rgba(0,0,0,0.05); font-size: 17px; line-height: 1.8;
+            font-family: 'Times New Roman', Times, serif; text-align: justify; border: 1px solid var(--border-color);
+        }
+        .exam-header { text-align: center; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .loading-overlay { display: none; text-align: center; padding: 50px; background-color: var(--bg-color); color: var(--accent); font-family: 'Segoe UI', sans-serif;}
+        
+        .answer-sheet {
+            flex: 1; display: flex; flex-direction: column; gap: 15px; background-color: var(--panel-bg);
+            padding: 20px; border-radius: 8px; overflow-y: auto; border: 1px solid var(--border-color); transition: 0.4s ease; position: relative;
+        }
+        .answer-box { display: flex; flex-direction: column; flex: 1; }
+        .answer-box label { font-weight: bold; margin-bottom: 10px; color: var(--accent); display: block; border-bottom: 1px dashed var(--primary); padding-bottom: 5px; text-transform: uppercase; font-size: 14px; letter-spacing: 1px;}
+        
+        .lit-textarea { 
+            width: 100%; padding: 15px; border-radius: 4px; border: 1px solid var(--primary); 
+            background: var(--input-bg); color: var(--text-main); margin-bottom: 15px; box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 15px; transition: 0.3s; resize: vertical; line-height: 1.5;
+        }
+        .lit-textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px var(--shadow-color); background: var(--bg-color); }
+        .lit-textarea.medium { height: 120px; }
+        .lit-textarea.large { height: 350px; flex: 1; }
+
+        .submit-btn {
+            background-color: var(--gold); color: #fff; border: none; padding: 15px; border-radius: 5px;
+            font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: auto;
+            letter-spacing: 1px; transition: 0.3s; text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .submit-btn:hover { background-color: #e6a800; transform: scale(1.02);}
+
+        .workspace-bar {
+            background-color: var(--panel-bg); padding: 12px 25px; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid var(--border-color); box-shadow: 0 4px 15px var(--shadow-color);
+            transition: 0.4s ease;
+        }
+        .workspace-bar button {
+            background-color: transparent; color: var(--text-main); border: 1px solid var(--text-main); padding: 6px 15px;
+            border-radius: 5px; cursor: pointer; transition: 0.3s;
+        }
+        .workspace-bar button:hover { background-color: var(--text-main); color: var(--panel-bg);}
+
+        /* Hiệu ứng AI chấm bài */
+        #aiGradingOverlay {
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--modal-bg); z-index: 50; border-radius: 8px; text-align: center;
+        }
+        .ai-pulse {
+            width: 80px; height: 80px; background-color: var(--accent); border-radius: 50%;
+            animation: pulse 1.5s infinite; margin-bottom: 20px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 86, 253, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(224, 86, 253, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 86, 253, 0); }
+        }
+        
+        /* CỬA HÀNG VÀ MODAL */
+        .modal {
+            display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background-color: var(--panel-bg); width: 850px; max-width: 95%; border-radius: 10px;
+            padding: 40px; position: relative; border: 1px solid var(--border-color); max-height: 85vh; overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); transition: 0.4s ease;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; color: var(--text-main); font-size: 28px; cursor: pointer; transition: 0.3s;}
+        .close-btn:hover { color: var(--accent); }
+        .shop-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+        .item-card { background-color: var(--box-bg); padding: 20px; border-radius: 10px; text-align: center; border: 1px solid var(--border-color); transition: 0.3s;}
+        .item-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 20px var(--shadow-color);}
+        .buy-btn { background-color: var(--gold); color: #fff; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; width: 100%; font-weight:bold; margin-top:15px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,0.5);}
+
+        /* Bảng Điểm */
+        .score-board { text-align: center; }
+        .score-circle {
+            width: 160px; height: 160px; border-radius: 50%; border: 6px solid var(--accent);
+            display: flex; justify-content: center; align-items: center; font-size: 45px; font-weight: bold;
+            margin: 0 auto 30px auto; color: var(--accent); box-shadow: 0 0 20px var(--shadow-color); 
+            text-align: center;
+        }
+        .score-details { text-align: left; background: var(--box-bg); padding: 25px; border-radius: 8px; margin-bottom: 25px; border: 1px solid var(--border-color);}
+        .score-row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding: 12px 0; font-size: 16px;}
+        .solution-box { background: var(--box-bg); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--accent); text-align: left; line-height: 1.6; font-size: 15px;}
+        
+        .exam-passage { background-color: rgba(0,0,0,0.03); padding: 20px; border-left: 5px solid #555; margin-bottom: 20px; font-style: italic; border-radius: 4px; }
+        .exam-question-list { padding-left: 20px; margin-top: 5px; margin-bottom: 20px;}
+        .exam-question-list li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">EDUVERSE <span>VĂN</span></div>
+        <div class="top-menu">
+            <button class="theme-btn" onclick="toggleTheme()">🌓 Giao Diện</button>
+            <div class="gold-display"><span id="gold">2500</span> 🪙</div>
+            <button class="shop-btn" onclick="openShop()">Cửa Hàng</button>
+            <div class="user-profile">
+                <div class="avatar-circle">🖋️</div>
+                Nhà Văn
+            </div>
+        </div>
+    </header>
+
+    <div id="mainMenu" class="view-section active-view">
+        <div class="mode-container">
+            <div style="font-size: 70px; margin-bottom: 20px;">📖</div>
+            <h2 style="color: var(--accent); margin-bottom: 30px; font-size: 32px; letter-spacing: 2px; text-transform: uppercase;">Lò Luyện Ngữ Văn</h2>
+            <p style="margin-bottom: 40px; color: var(--text-main); font-size: 16px;">Rèn nét bút - Mài tư duy - Chạm cảm xúc</p>
+            <button class="mode-btn" onclick="startExam('thpt')">📜 Đề Chính Thức THPTQG 2025</button>
+            <button class="mode-btn ai-btn" onclick="startExam('ai_normal')">✨ Tạo Đề Đọc Hiểu Đa Dạng Bằng AI</button>
+            <button class="mode-btn ai-btn-classic" onclick="startExam('ai_classic')">📚 Tạo Đề Tác Phẩm Kinh Điển Bằng AI</button>
+        </div>
+    </div>
+
+    <div id="examWorkspace" class="view-section">
+        <div class="workspace-bar">
+            <div id="workspaceTitle" style="font-weight: bold; color: var(--accent); letter-spacing: 1px;">ĐANG TRONG: ĐẤU TRƯỜNG NGỮ VĂN</div>
+            <button onclick="goBackToMainMenu()">Thoát phòng thi</button>
+        </div>
+
+        <div class="workspace">
+            <div class="exam-paper" id="examContent"></div>
+
+            <div class="exam-paper loading-overlay" id="loadingScreen">
+                <h2 style="font-family: 'Segoe UI'; margin-top: 100px; color: var(--accent); letter-spacing: 2px;">ĐANG BIÊN SOẠN VĂN BẢN...</h2>
+                <p style="color: var(--text-main);">AI đang trích xuất ngữ liệu và thiết lập ma trận câu hỏi...</p>
+                <div style="font-size: 60px; margin-top: 40px; animation: spin 2s linear infinite;">📖</div>
+            </div>
+
+            <div class="answer-sheet" id="answerSheetContainer">
+                <div id="aiGradingOverlay">
+                    <div class="ai-pulse"></div>
+                    <h3 style="color: var(--gold); margin-top: 20px;">AI Giám Khảo Đang Đọc Bài...</h3>
+                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic;" id="aiStatusText">Đang phân tích lập luận, ưu nhược điểm...</p>
+                </div>
+                <div id="answerFormArea" style="display: flex; flex-direction: column; flex: 1;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="shopModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeShop()">&times;</span>
+            <h2 style="margin-top: 0; color: var(--accent); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">Chợ Đồ Kiểu</h2>
+            <div class="shop-items">
+                <div class="item-card"><div style="font-size: 50px; margin-bottom: 15px;">🖋️</div><div style="font-weight: bold; margin-bottom: 10px;">Bút Lông Chim</div><button class="buy-btn" onclick="buyItem(800)">800 🪙</button></div>
+                <div class="item-card"><div style="font-size: 50px; margin-bottom: 15px;">📜</div><div style="font-weight: bold; margin-bottom: 10px;">Danh hiệu: Thi Sĩ</div><button class="buy-btn" onclick="buyItem(1500)">1500 🪙</button></div>
+                <div class="item-card"><div style="font-size: 50px; margin-bottom: 15px;">🌸</div><div style="font-weight: bold; margin-bottom: 10px;">Viền Hoa Đào</div><button class="buy-btn" onclick="buyItem(500)">500 🪙</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scoreModal" class="modal">
+        <div class="modal-content" style="width: 750px;">
+            <div class="score-board">
+                <h2 style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;" id="scoreModalTitle">BẢNG ĐIỂM AI PHÂN TÍCH</h2>
+                <div class="score-circle" id="finalScoreDisplay">0.0</div>
+                
+                <div class="score-details" id="litScoreDetails">
+                    <div class="score-row"><span>Phần I. Đọc hiểu:</span> <strong id="litScore1" style="color: var(--accent);">0.0 / 4.0đ</strong></div>
+                    <div class="score-row"><span>Phần II. Nghị luận Xã hội:</span> <strong id="litScore2" style="color: var(--accent);">0.0 / 2.0đ</strong></div>
+                    <div class="score-row"><span>Phần II. Nghị luận Văn học:</span> <strong id="litScore3" style="color: var(--accent);">0.0 / 4.0đ</strong></div>
+                    <div id="aiFeedbackArea"></div>
+                </div>
+
+                <div style="font-size: 20px; font-weight: bold; color: var(--gold); margin-bottom: 25px;">
+                    Thưởng: <span id="rewardGold">+0</span> 🪙
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <button class="buy-btn" style="flex: 1; padding: 15px; font-size: 14px; background-color: var(--primary);" onclick="showSolutions()">Xem Gợi Ý Đáp Án Chuẩn</button>
+                    <button class="buy-btn" style="flex: 1; padding: 15px; font-size: 14px; background-color: var(--panel-bg); color: var(--text-main); border: 1px solid var(--text-main);" onclick="closeScoreBoard()">Về Sảnh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="solutionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeSolutionBoard()">&times;</span>
+            <h2 style="margin-top: 0; color: var(--gold); border-bottom: 1px solid var(--border-color); padding-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;">GỢI Ý LÀM BÀI CHUẨN BAREM</h2>
+            <div id="solutionContent" style="margin-top: 20px; font-size: 16px;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Đổi Theme
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        let currentGold = 2500;
+        let currentAnswerKey = { explanations: "" };
+
+        const goldDisplay = document.getElementById('gold');
+        const shopModal = document.getElementById('shopModal');
+
+        function openShop() { shopModal.style.display = 'flex'; }
+        function closeShop() { shopModal.style.display = 'none'; }
+        function buyItem(price) {
+            if (currentGold >= price) {
+                currentGold -= price;
+                goldDisplay.innerText = currentGold;
+                alert("Giao dịch thành công! Bạn vừa tậu vật phẩm mới.");
+            } else { alert("Không đủ vàng! Hãy cày thêm đề nhé."); }
+        }
+        function closeScoreBoard() { document.getElementById('scoreModal').style.display = 'none'; goBackToMainMenu(); }
+        function showSolutions() {
+            document.getElementById('scoreModal').style.display = 'none';
+            document.getElementById('solutionContent').innerHTML = currentAnswerKey.explanations;
+            document.getElementById('solutionModal').style.display = 'flex';
+        }
+        function closeSolutionBoard() { document.getElementById('solutionModal').style.display = 'none'; goBackToMainMenu(); }
+
+        function hideAllViews() {
+            document.getElementById('mainMenu').classList.remove('active-view');
+            document.getElementById('examWorkspace').classList.remove('active-view');
+        }
+
+        function goBackToMainMenu() { hideAllViews(); document.getElementById('mainMenu').classList.add('active-view'); }
+
+        function startExam(type) {
+            hideAllViews();
+            document.getElementById('examWorkspace').classList.add('active-view');
+            generateAnswerSheet(); 
+
+            if (type === 'thpt') {
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('examContent').style.display = 'block';
+                
+                document.getElementById('examContent').innerHTML = getTHPTLiteratureExamHTML();
+                currentAnswerKey = { 
+                    explanations: getTHPTLiteratureAnswers()
+                };
+            } 
+            else if (type.startsWith('ai_')) {
+                document.getElementById('examContent').style.display = 'none';
+                document.getElementById('loadingScreen').style.display = 'block';
+
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('examContent').style.display = 'block';
+
+                    let generatedData = buildProceduralLiteratureExam(type); 
+                    document.getElementById('examContent').innerHTML = generatedData.html;
+                    currentAnswerKey = { explanations: generatedData.explanations };
+                }, 1500); 
+            }
+        }
+
+        // =========================================================================
+        // TÍCH HỢP SẴN API KEY ĐỂ AI CHẤM BÀI TRỰC TIẾP
+        // =========================================================================
+        async function submitExam() {
+            let p1Text = document.getElementById('litAns1').value.trim();
+            let p2Text = document.getElementById('litAns2').value.trim();
+            let p3Text = document.getElementById('litAns3').value.trim();
+            
+            if (p1Text.length < 10 && p2Text.length < 10 && p3Text.length < 10) {
+                alert("Vui lòng làm bài trước khi nộp!");
+                return;
+            }
+
+            // MOCK KEY ẢO: AIzaSy_VUI_LONG_THAY_BANG_KEY_THAT_CUA_BAN_DE_CHAM_BAI
+            // HƯỚNG DẪN: Lấy key miễn phí tại aistudio.google.com và dán vào biến bên dưới
+            const apiKey = "AIzaSyAPKgrVnFK9JLKbvsINFBt2bxcsbokn7sI";
+            
+            if (apiKey.startsWith("AIzaSyCjtWdciiD")) {
+                alert("Đây là mã nguồn dùng API Key ảo. Hãy mở code, xóa dòng 'AIzaSy_VUI_LONG...' và điền API Key thật của bạn lấy từ Google AI Studio để trải nghiệm tính năng chấm bài này nhé!");
+                return;
+            }
+
+            let overlay = document.getElementById('aiGradingOverlay');
+            overlay.style.display = 'flex';
+            
+            // Xây dựng Prompt cho AI Giám Khảo Khắt Khe
+            let promptText = `
+Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm và sắc sảo.
+Hãy chấm bài làm của học sinh dựa trên phần Đáp án gợi ý. 
+
+QUY TẮC CHẤM ĐIỂM (TUYỆT ĐỐI KHÔNG VƯỢT QUÁ KHUNG ĐIỂM NÀY):
+- Điểm Đọc hiểu (score1): Tối đa 4.0
+- Điểm Nghị luận Xã hội (score2): Tối đa 2.0
+- Điểm Nghị luận Văn học (score3): Tối đa 4.0
+LƯU Ý QUAN TRỌNG: Hãy chấm CỰC KỲ KHẮT KHE. Nếu học sinh viết quá ngắn, viết lạc đề, hoặc không trả lời trúng trọng tâm, hãy trừ điểm nặng hoặc cho 0 điểm. Tránh việc cho điểm tối đa nếu bài làm không thực sự xuất sắc.
+
+Dưới đây là Đáp án chuẩn/Gợi ý:
+${currentAnswerKey.explanations}
+
+Dưới đây là Bài làm của học sinh:
+- Phần I (Đọc hiểu): ${p1Text || "Không làm"}
+- Phần II Câu 1 (Nghị luận xã hội): ${p2Text || "Không làm"}
+- Phần II Câu 2 (Nghị luận văn học): ${p3Text || "Không làm"}
+
+Hãy trả về kết quả định dạng JSON chính xác như sau (KHÔNG thêm markdown \`\`\`json hay bất kỳ text nào nằm ngoài ngoặc {}):
+{
+  "score1": [điểm phần I, kiểu số thực],
+  "score2": [điểm phần II câu 1, kiểu số thực],
+  "score3": [điểm phần II câu 2, kiểu số thực],
+  "summary": "[Tóm tắt ngắn gọn 1-2 câu về nội dung bài làm của học sinh]",
+  "pros": "[Chỉ ra những ưu điểm trong bài làm]",
+  "cons": "[Chỉ rõ các lỗi sai, nhược điểm, hoặc việc lạc đề]",
+  "comment": "[Nhận xét tổng quan và lời khuyên]"
+}`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: { response_mime_type: "application/json" }
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Lỗi kết nối đến máy chủ AI.");
+                }
+
+                const data = await response.json();
+                let resultText = data.candidates[0].content.parts[0].text;
+                
+                const result = JSON.parse(resultText);
+
+                // Ép điểm không vượt quá khung tối đa (Đề phòng AI sinh nhầm)
+                let s1 = Math.min(Math.max(parseFloat(result.score1) || 0, 0), 4.0);
+                let s2 = Math.min(Math.max(parseFloat(result.score2) || 0, 0), 2.0);
+                let s3 = Math.min(Math.max(parseFloat(result.score3) || 0, 0), 4.0);
+                
+                // Làm tròn đến 0.25
+                s1 = Math.round(s1 * 4) / 4;
+                s2 = Math.round(s2 * 4) / 4;
+                s3 = Math.round(s3 * 4) / 4;
+
+                let finalScore = s1 + s2 + s3;
+
+                // Cập nhật Giao diện
+                document.getElementById('finalScoreDisplay').innerText = finalScore.toFixed(2);
+                document.getElementById('litScore1').innerText = `${s1.toFixed(2)} / 4.0đ`;
+                document.getElementById('litScore2').innerText = `${s2.toFixed(2)} / 2.0đ`;
+                document.getElementById('litScore3').innerText = `${s3.toFixed(2)} / 4.0đ`;
+                
+                document.getElementById('aiFeedbackArea').innerHTML = `
+                    <div class="solution-box" style="margin-top: 15px; border-color: #2ecc71;">
+                        <h4 style="margin-top: 0; color: #2ecc71;">🤖 NHẬN XÉT TỪ AI GIÁM KHẢO</h4>
+                        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 8px;"><b>📌 Tóm tắt:</b> ${result.summary}</p>
+                        <p style="font-size: 14px; color: #3498db; margin-bottom: 8px;"><b>✅ Ưu điểm:</b> ${result.pros}</p>
+                        <p style="font-size: 14px; color: #e74c3c; margin-bottom: 15px;"><b>❌ Nhược điểm:</b> ${result.cons}</p>
+                        <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
+                        <p style="font-size: 15px; font-style: italic;">"${result.comment}"</p>
+                    </div>
+                `;
+
+                let reward = Math.round(finalScore * 100) + 100;
+                currentGold += reward;
+                goldDisplay.innerText = currentGold;
+                document.getElementById('rewardGold').innerText = `+${reward}`;
+                
+                overlay.style.display = 'none';
+                document.getElementById('scoreModal').style.display = 'flex';
+
+            } catch (error) {
+                overlay.style.display = 'none';
+                alert("Lỗi chấm bài: " + error.message + "\nHãy kiểm tra lại API Key trong code.");
+            }
+        }
+
+        function generateAnswerSheet() {
+            let html = `<h3 style="color: var(--accent); text-align: center; margin-top: 0; text-transform: uppercase; letter-spacing: 2px;">BÀI LÀM CỦA THÍ SINH</h3>`;
+            html += `<div class="answer-box"><label>Phần I: Đọc Hiểu (4.0 điểm)</label><textarea id="litAns1" class="lit-textarea medium" placeholder="Nhập câu trả lời cho các câu hỏi đọc hiểu (Ghi rõ Câu 1, Câu 2...)..."></textarea></div>`;
+            html += `<div class="answer-box"><label>Phần II - Câu 1: Nghị luận Xã hội (2.0 điểm)</label><textarea id="litAns2" class="lit-textarea medium" placeholder="Viết đoạn văn nghị luận xã hội (khoảng 200 chữ)..."></textarea></div>`;
+            html += `<div class="answer-box" style="flex:1;"><label>Phần II - Câu 2: Nghị luận Văn học (4.0 điểm)</label><textarea id="litAns3" class="lit-textarea large" placeholder="Viết bài văn nghị luận văn học phân tích ngữ liệu đề bài yêu cầu..."></textarea></div>`;
+            html += `<button class="submit-btn" onclick="submitExam()">🤖 Nộp bài cho AI Chấm Điểm</button>`;
+            document.getElementById('answerFormArea').innerHTML = html;
+        }
+
+        // =========================================================================
+        // DATA ĐỀ THI NGỮ VĂN
+        // =========================================================================
+        function getTHPTLiteratureExamHTML() {
+            return `
+                <div class="exam-header">
+                    BỘ GIÁO DỤC VÀ ĐÀO TẠO<br>KỲ THI TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG NĂM 2025<br>
+                    ĐỀ THI CHÍNH THỨC<br>Môn thi: NGỮ VĂN<br>
+                    <small>Thời gian làm bài 120 phút, không kể thời gian phát đề</small>
+                </div>
+                
+                <h3 style="color: var(--accent);">I. ĐỌC HIỂU (4,0 điểm)</h3>
+                <b>Đọc văn bản:</b>
+                <h4 style="text-align: center; text-transform: uppercase;">NHỮNG VÙNG TRỜI KHÁC NHAU</h4>
+                <div class="exam-passage">
+                    <b>Tóm tắt bối cảnh:</b> Lê và Sơn là pháo thủ trong thời kỳ chống Mỹ cứu nước. Lần đầu gặp gỡ, Lê không có thiện cảm với Sơn – một công tử Hà Nội trắng trẻo. Sau ba năm, những ấn tượng đầu tiên về Sơn đã thay đổi. Lê và Sơn trở thành đôi bạn thân. Họ cùng về Nghệ An đóng quân cạnh làng của Lê. Trong một trận chiến đấu, Sơn bị thương nặng phải vào Quân y viện. Khi Sơn trở lại đơn vị, anh được phân công tiếp tục ở lại Nghệ An, còn Lê được điều động ra Hà Nội. Phần văn bản sau kể về cảnh hai người bạn chia tay để chuyển đến chiến đấu ở những vùng trời khác nhau.<br><br>
+                    Một đêm, Lê và Sơn đứng bên nhau rất lâu trên cái gò đất xung quanh ì ầm tiếng sấm và tiếng nước lũ đổ về. Trước mặt hai người chỉ huy, những pháo thủ của đại đội pháo cũ gặp nhau trên mảnh đất miền Tây Quảng Bình đang từ biệt nhau. Đại đội pháo của họ như một gốc cây đã lớn, nhựa cây ứ đầy tỏa ra thành hai nhánh.<br><br>
+                    Đại đội của Lê đã dàn xe pháo sẵn sàng trên mặt đê theo đội hình hành quân.<br><br>
+                    Lê ngửng lên ngắm một lần cuối vùng trời quê hương mình, nói với Sơn:<br>
+                    – Mấy hôm nay ngày nào chúng cũng cho máy bay trinh sát...<br>
+                    – Cậu cứ yên tâm. Chúng mình sẽ bảo vệ cái đập nước và vùng trời quê hương của cậu bằng mọi giá...<br>
+                    – Tớ rất tin... Tớ rất tin cậu!<br><br>
+                    Sau ba năm sống với nhau từ ngày hai người còn ngồi trên hai chiếc ghế sắt của một khẩu 37 cũ kỹ, lần này Lê và Sơn mỗi người nhận một nhiệm vụ. Họ chia nhau tấm giáp nằm, vài tấm áo sặc mùi thuốc đạn và chia nhau bầu trời Tổ quốc trên đầu. Tận trong những ý nghĩ sâu kín nhất của Lê, anh đã coi Sơn như một đồng chí thân thiết nhất trong đời lính – "Đi nhá!". Họ bắt tay nhau, từ biệt nhau chỉ có hai tiếng ấy.<br><br>
+                    Lê bắt đầu một cuộc hành quân dài. Những thùng xe chất đầy đồ đạc. Bên những nòng pháo chênh chếch chĩa lên trời lại bày ra trước mắt thiên hạ cả cuộc sống bình thường của con nhà lính. Hãy nhìn những người chiến sĩ cao xạ ngồi ngất ngưởng hai bên thành xe; có một trăm người lính thì có một trăm cuộc đời và vùng trời quê khác nhau. Họ đi qua cầu Bùng, cầu Hổ, Hàm Rồng và Nam Định, Phủ Lý, để lại phía sau rất xa những đèo Ngang, Quán Hàu, Bãi Hà... Những vùng trời họ đã để lại một nửa tâm hồn ở đấy.<br><br>
+                    [...] Thế là hôm nay Lê đã đứng dưới bầu trời Hà Nội, cạnh những người đồng đội mới và cũ. Trời gần sáng. Sau lưng Lê, Thủ đô đầy tiếng động như một cái tổ ong vừa thức giấc. Lê tựa lưng vào vách ụ pháo và nhớ lại giấc mơ vừa qua: <i>Phải rồi, Sơn có ra ngoài này đâu? Sơn đang chiến đấu trong vùng trời quê hương của Lê. Ngày nào hai người mới từ biệt nhau trên gò đất trận địa của đại đội Sơn, những ụ pháo ở đấy đắp bằng phù sa sông Lam vàng tươi như nghệ, giữa một bãi sông trồng toàn lạc.</i><br><br>
+                    Đất phù sa sông Hồng truyền sang người Lê một cảm giác mát lạnh – <i>“Như thế là mình đã đứng ở đây – Lê chợt nghĩ một cách thú vị – bên cạnh Hà Nội, cái thành phố Thủ đô mà Sơn từng thân thuộc từng gốc cây, từng mảnh tường và cả từng sắc mây trên nóc phố”</i>.
+                    <div style="text-align: right; font-size: 14px; margin-top: 10px;">(Nguyễn Minh Châu, <i>Tuyển tập truyện ngắn hay nhất của Nguyễn Minh Châu</i>,<br>NXB Văn học, 2022, tr.33-35)</div>
+                </div>
+
+                <b>Thực hiện các yêu cầu:</b>
+                <ul class="exam-question-list" style="list-style-type: none; padding-left: 0;">
+                    <li><b>Câu 1.</b> Xác định ngôi kể được sử dụng trong văn bản.</li>
+                    <li><b>Câu 2.</b> Trong văn bản, quê hương của Lê và quê hương của Sơn gắn với hai dòng sông nào?</li>
+                    <li><b>Câu 3.</b> Phân tích tác dụng của biện pháp tu từ so sánh trong câu văn sau: <i>Đại đội pháo của họ như một gốc cây đã lớn, nhựa cây ứ đầy tỏa ra thành hai nhánh.</i></li>
+                    <li><b>Câu 4.</b> Nêu vai trò của chi tiết <i>Họ chia nhau tấm giáp nằm, vài tấm áo sặc mùi thuốc đạn và chia nhau bầu trời Tổ quốc trên đầu</i> trong việc thể hiện nội dung văn bản.</li>
+                    <li><b>Câu 5.</b> Hai ngữ liệu sau đây có sự tương đồng nào về ý nghĩa?<br>
+                        – <i>Họ đi qua cầu Bùng, cầu Hổ, Hàm Rồng và Nam Định, Phủ Lý, để lại phía sau rất xa những đèo Ngang, Quán Hàu, Bãi Hà... Những vùng trời họ đã để lại một nửa tâm hồn ở đấy.</i> (Những vùng trời khác nhau – Nguyễn Minh Châu)<br>
+                        – <i>Khi ta ở, chỉ là nơi đất ở / Khi ta đi, đất đã hóa tâm hồn!</i> (Tiếng hát con tàu – Chế Lan Viên)
+                    </li>
+                </ul>
+
+                <h3 style="color: var(--accent); margin-top: 30px;">II. VIẾT (6,0 điểm)</h3>
+                <b>Câu 1 (2,0 điểm)</b><br>
+                Anh/Chị hãy viết đoạn văn nghị luận (khoảng 200 chữ) phân tích tình cảm của Lê dành cho Sơn trong văn bản ở phần Đọc hiểu.<br><br>
+                <b>Câu 2 (4,0 điểm)</b><br>
+                Từ kết quả đọc hiểu văn bản <i>Những vùng trời khác nhau</i> và những hiểu biết về bối cảnh đất nước đang có nhiều thay đổi lớn lao, anh/chị hãy viết bài văn nghị luận (khoảng 600 chữ) với chủ đề: <i>vùng trời quê hương nào cũng là bầu trời Tổ quốc</i>.
+            `;
+        }
+
+        function getTHPTLiteratureAnswers() {
+            return `
+- Phần I (Đọc hiểu):
+  + Câu 1: Ngôi kể thứ ba.
+  + Câu 2: Quê hương của Lê gắn với sông Lam, quê hương của Sơn gắn với sông Hồng.
+  + Câu 3: Tác dụng của so sánh: Gợi hình ảnh cụ thể, sinh động về sự lớn mạnh của đại đội pháo. Thể hiện sự gắn bó keo sơn của những người lính; nay vì nhiệm vụ bảo vệ Tổ quốc mà phải tách ra nhưng gốc rễ tình đồng chí vẫn vững chắc.
+  + Câu 4: Khắc họa sâu sắc tình đồng đội đồng cam cộng khổ (chia nhau tấm giáp, tấm áo) và sự gắn kết lý tưởng cao đẹp: bảo vệ bầu trời Tổ quốc. 
+  + Câu 5: Cả hai ngữ liệu đều thể hiện sự gắn bó sâu nặng của con người với mảnh đất mà mình từng sống, chiến đấu. Mảnh đất vô tri mang đậm dấu ấn kỷ niệm đã hóa thành máu thịt, tâm hồn.
+
+- Phần II Câu 1 (NLXH): Cần nêu bật tình cảm của Lê dành cho Sơn: sự tin tưởng tuyệt đối vào khả năng bảo vệ quê hương của Sơn; tình đồng chí thân thiết nhất trong đời lính; sự thấu hiểu, đồng cảm.
+
+- Phần II Câu 2 (NLVH): Cần giải thích "vùng trời quê hương" (nơi chôn nhau cắt rốn) và "bầu trời Tổ quốc" (lãnh thổ quốc gia). Bàn luận: Dù xuất thân từ đâu, người lính đều sẵn sàng gác tình riêng, chiến đấu bảo vệ mảnh đất của đồng đội cũng như quê hương mình. Tình yêu nước xóa nhòa ranh giới vùng miền, tạo sức mạnh đoàn kết.
+            `;
+        }
+
+        // =========================================================================
+        // AI GENERATOR NGỮ VĂN
+        // =========================================================================
+        function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+        function getRandomArrayItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function buildProceduralLiteratureExam(type) {
+            let classicTexts = [
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: NHÀ GIẢ KIM (Paulo Coelho)",
+                    text: `Trong đêm đen của sa mạc, nơi chỉ có tiếng gió thổi qua những cồn cát vĩnh cửu, chàng trai chăn cừu Santiago ngồi bên cạnh nhà giả kim, tâm hồn trĩu nặng những nỗi sợ hãi. Chàng đã rời bỏ quê hương Tây Ban Nha, rời bỏ đàn cừu thân thuộc để đi tìm kho báu tại Kim tự tháp Ai Cập. "Trái tim tôi sợ sẽ phải đau khổ," chàng thú nhận. Nhà giả kim nhìn vào đôi mắt chàng, đôi mắt chứa đựng cả sự thông thái lẫn sự khắc nghiệt của sa mạc, và đáp: "Hãy bảo nó rằng nỗi sợ đau khổ còn tồi tệ hơn chính sự đau khổ. Và không trái tim nào phải khổ đau khi nó đi tìm kiếm những giấc mơ, vì mỗi giây phút tìm kiếm là một giây phút gặp gỡ Thượng đế và Vĩnh cửu." Đây không chỉ là sự an ủi, nó là chìa khóa mở ra cánh cửa của "Tâm linh Vũ trụ". "Khi ta thiết tha muốn một điều gì đó, cả vũ trụ sẽ hợp sức giúp ta đạt được nó." Kho báu không chỉ là vàng bạc dưới chân Kim tự tháp, mà chính là những bài học về sự kết nối giữa trái tim người và tâm hồn vạn vật.`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, Santiago đã thú nhận điều gì với nhà giả kim?`, q3: `Phân tích ý nghĩa của câu nói: "Khi ta thiết tha muốn một điều gì đó, cả vũ trụ sẽ hợp sức giúp ta đạt được nó."`, q4: `Anh/chị hiểu như thế nào về nhận định "nỗi sợ đau khổ còn tồi tệ hơn chính sự đau khổ"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về tầm quan trọng của việc <b>kiên định theo đuổi "Vận mệnh cá nhân" (ước mơ)</b> của mỗi người.`, nlvh: `Từ văn bản trên, anh/chị hãy viết bài văn (khoảng 600 chữ) phân tích triết lý nhân sinh sâu sắc về sự trưởng thành của con người qua những thử thách trên hành trình tìm kiếm kho báu cuộc đời.`
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: HOÀNG TỬ BÉ (Antoine de Saint-Exupéry)",
+                    text: `Giữa sa mạc Sahara mênh mông, sau khi rơi xuống từ bầu trời, người phi công gặp gỡ một cậu bé kỳ lạ đến từ tiểu hành tinh B-612. Hoàng tử bé đã đi qua nhiều hành tinh, gặp nhiều "người lớn" kỳ quặc trước khi đặt chân xuống Trái đất và gặp con cáo. Chính tại đây, một trong những triết lý đẹp nhất về tình người đã ra đời. Con cáo nói với hoàng tử: "Hiện nay, đối với tớ, cậu chỉ là một cậu bé giống như trăm nghìn cậu bé khác. Và tớ không cần gì ở cậu. Và cậu cũng không cần gì ở tớ. Đối với cậu, tớ chỉ là một con cáo giống như trăm nghìn con cáo khác. Nhưng, nếu cậu cảm hóa tớ, đôi bên sẽ cần đến nhau. Đối với tớ, cậu sẽ là duy nhất trên đời. Đối với cậu, tớ sẽ là duy nhất trên đời..." Trước khi chia tay, con cáo tặng hoàng tử một bí mật: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được." Đây là lời nhắc nhở rằng những giá trị quan trọng nhất như tình yêu, lòng trắc ẩn và sự gắn kết không thể đo lường bằng vật chất.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo con cáo, điều gì sẽ xảy ra nếu hoàng tử bé "cảm hóa" nó?`, q3: `Anh/chị hiểu thế nào về khái niệm "cảm hóa" được nhắc đến trong đoạn trích?`, q4: `Phân tích ý nghĩa câu: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được."`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự gắn kết và tình yêu thương</b> trong một thế giới vội vã.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích triết lý sâu sắc về tình bạn và trách nhiệm của con người đối với những gì mình đã yêu thương, gắn bó.`
+                }
+            ];
+
+            let normalTopics = [
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: TUỔI TRẺ VÀ KHÁT VỌNG",
+                    text: `Tuổi trẻ là đặc ân vô giá của tạo hóa ban cho mỗi người. Thế nhưng, tuổi trẻ không phải là một viên kim cương vĩnh cửu để ta cất vào rương sắt và ngồi ngắm nghía. Nó là một tảng băng đang tan chảy. Nếu bạn không sử dụng nó để tưới mát cho những cánh đồng khát khao, để hòa mình vào dòng sông của những cống hiến, nó sẽ bốc hơi và biến mất không để lại dấu vết. Nhiều người trẻ hôm nay đang sống như thể họ có một nguồn năng lượng vô tận, họ hoang phí thời gian vào những cuộc vui vô bổ, những màn hình điện thoại sáng rực trong đêm thâu. Họ quên mất rằng, khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa. Hãy thức dậy, hãy xỏ giày vào và chạy về phía mặt trời. Đất nước này, thế giới này đang cần những đôi tay rắn rỏi và những trái tim nồng nhiệt của các bạn.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo tác giả, nếu không sử dụng tuổi trẻ để cống hiến thì điều gì sẽ xảy ra?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Nó là một tảng băng đang tan chảy".`, q4: `Anh/chị hiểu như thế nào về câu nói: "khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>ý nghĩa của việc trân trọng thời gian tuổi trẻ</b>.`, nlvh: `Viết bài văn (khoảng 600 chữ) luận bàn về vai trò của khát vọng cống hiến đối với thế hệ thanh niên hiện nay.`
+                },
+                {
+                    type: "Tự sự", title: "BÀI ĐỌC: YOUR NAME (KIMI NO NA WA)",
+                    text: `Mitsuha, một cô gái sống ở một thị trấn nhỏ hẻo lánh, luôn cảm thấy cuộc sống của mình thật tẻ nhạt. Cô ước được sống ở Tokyo, nơi có những ánh đèn rực rỡ. Còn Taki, một chàng trai sống ở Tokyo, lại mong muốn có một cuộc sống yên bình. Một ngày nọ, họ thức dậy và phát hiện rằng họ đã hoán đổi cơ thể cho nhau. Họ sống cuộc sống của nhau, đối mặt với những thử thách và cảm nhận những gì mà người kia đang trải qua. Nhưng khi họ cố gắng gặp nhau trong thế giới thực, mọi thứ lại trở nên phức tạp. Thì ra, thời gian của họ không hề đồng bộ, và những gì họ đang trải qua chỉ là những ký tự bị lãng quên của một vụ thiên thạch khổng lồ đã tàn phá thị trấn của Mitsuha. Câu chuyện của họ là một phép ẩn dụ về thời gian và ký ức, về tình yêu vượt qua mọi rào cản của không gian và thời gian, về việc tìm thấy một phần của bản thân trong người khác dù chỉ là trong một khoảnh khắc ngắn ngủi.`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, điều gì đã tàn phá thị trấn của Mitsuha?`, q3: `Chỉ ra và nêu tác dụng của phép liệt kê trong câu cuối đoạn trích.`, q4: `Chi tiết "thời gian của họ không hề đồng bộ" mang ý nghĩa gì trong việc thể hiện thông điệp tác phẩm?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự kết nối, thấu cảm</b> giữa những người xa lạ trong xã hội.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của khát vọng kết nối và sức mạnh vượt qua nghịch cảnh không gian - thời gian.`
+                },
+                {
+                    type: "Thơ", title: "BÀI ĐỌC: KHI MẶT TRỜI LẶN LẦN CUỐI",
+                    text: `Mặt trời không phải là ánh sáng,<br>Mà là một bóng ma giấu mặt,<br>Nó lặng lẽ cười, để lại tàn dư<br>Là những cơn gió vô hình, quẩn quanh trong không gian.<br><br>Mặt trời lặn, nhưng không phải để ngủ,<br>Nó rời đi, để lại chúng ta, mơ hồ trong vệt sáng.<br>Tôi đứng đó, giữa cơn mưa hư vô,<br>Mọi giọt nước đều là những ký ức mờ nhạt,<br>Lâu dần, chúng sẽ tan biến vào trong hư không.<br><br>Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?<br>Từng khoảnh khắc trôi qua, như thể mặt trời chưa bao giờ lên,<br>Chỉ có bóng tối, luôn là bạn đồng hành trung thành.`,
+                    q1: `Xác định thể thơ được sử dụng trong văn bản.`, q2: `Theo đoạn thơ, mặt trời lặn để lại "tàn dư" là gì?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Mọi giọt nước đều là những ký ức mờ nhạt".`, q4: `Câu hỏi tu từ "Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?" thể hiện tâm trạng gì của nhân vật trữ tình?`, nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về việc con người cần làm gì để <b>tránh sống hoài, sống phí (sự lặp lại)</b> trong kiếp nhân sinh hữu hạn.`, nlvh: `Từ bài thơ trên, hãy viết bài văn (khoảng 600 chữ) phân tích tâm trạng chới với, mơ hồ của con người trước sự chảy trôi vô tình của thời gian.`
+                }
+            ];
+
+            let poolToUse = (type === 'ai_classic') ? classicTexts : normalTopics;
+            let topic = getRandomArrayItem(poolToUse);
+
+            let html = `
+                <div class="exam-header">
+                    HỆ THỐNG EDUVERSE<br>ĐỀ THI NGỮ VĂN SINH TỰ ĐỘNG BỞI AI<br>Môn thi: NGỮ VĂN<br><small>Mã đề: ${rand(1000, 9999)} | 120 phút</small>
+                </div>
+                <h3 style="color: var(--accent);">I. ĐỌC HIỂU (4,0 điểm)</h3>
+                <b>Đọc ${topic.type === 'Thơ' ? 'đoạn thơ' : 'văn bản'} sau và thực hiện các yêu cầu bên dưới:</b>
+                <h4 style="text-align: center; text-transform: uppercase;">${topic.title}</h4>
+                <div class="exam-passage">${topic.text}</div>
+                <ul class="exam-question-list" style="list-style-type: none;">
+                    <li><b>Câu 1 (0.5đ).</b> ${topic.q1}</li>
+                    <li><b>Câu 2 (0.5đ).</b> ${topic.q2}</li>
+                    <li><b>Câu 3 (1.0đ).</b> ${topic.q3}</li>
+                    <li><b>Câu 4 (1.0đ).</b> ${topic.q4}</li>
+                    <li><b>Câu 5 (1.0đ).</b> Anh/chị rút ra được bài học nhân sinh nào từ đoạn trích trên? Lí giải.</li>
+                </ul>
+
+                <h3 style="color: var(--accent); margin-top: 30px;">II. VIẾT (6,0 điểm)</h3>
+                <ul class="exam-question-list" style="list-style-type: none;">
+                    <li><b>Câu 1 (2,0 điểm):</b><br>${topic.nlxh}</li>
+                    <li style="margin-top: 15px;"><b>Câu 2 (4,0 điểm):</b><br>${topic.nlvh}</li>
+                </ul>
+            `;
+
+            let sol = `
+                Yêu cầu AI phân tích bài làm dựa trên ngữ liệu: ${topic.title}
+                - Phần Đọc Hiểu: Xem xét khả năng trả lời đúng trọng tâm.
+                - Phần NLXH: Đánh giá tư duy phản biện, lập luận sắc bén.
+                - Phần NLVH: Xem xét khả năng phân tích nghệ thuật, cảm thụ văn chương, bám sát văn bản.
+            `;
+
+            return { html: html, explanations: sol };
+        }
+    </script>
+</body>
+</html>
