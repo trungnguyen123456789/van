@@ -14,15 +14,14 @@
             --accent: #e056fd; 
             --gold: #ffd700; 
             --text-main: #dfdfe2;
-            --text-paper: #0b0c10; 
-            --paper-bg: #fdfbf7;
+            --text-paper: #dfdfe2; /* Sửa thành chữ sáng */
+            --paper-bg: #1f2833;   /* Sửa thành nền tối */
             --border-color: rgba(224, 86, 253, 0.3);
             --shadow-color: rgba(224, 86, 253, 0.2);
             --input-bg: rgba(0,0,0,0.5);
             --box-bg: rgba(0,0,0,0.4);
             --modal-bg: rgba(11, 12, 16, 0.95);
         }
-
         /* CHẾ ĐỘ SÁNG (LIGHT MODE) */
         body.light-mode {
             --bg-color: #f5f6fa; 
@@ -112,7 +111,6 @@
         .ai-btn-classic:hover { background-color: #2ecc71; color: white; }
 
         /* KHÔNG GIAN LÀM BÀI */
-        /* SỬA LỖI FLEX: THÊM min-height: 0 ĐỂ NGĂN TRÀN LAYOUT */
         .workspace { display: flex; flex: 1; padding: 20px; gap: 20px; overflow: hidden; min-height: 0; background-color: var(--bg-color); transition: 0.4s ease;}
         
         .exam-paper {
@@ -147,7 +145,6 @@
         .lit-textarea.medium { min-height: 150px; }
         .lit-textarea.large { min-height: 350px; }
 
-        /* NÚT NỘP BÀI GHIM CỐ ĐỊNH (STICKY) Ở ĐÁY */
         .submit-btn {
             background: linear-gradient(135deg, var(--gold), #e6a800); color: #fff; border: none; 
             padding: 18px; font-size: 16px; font-weight: bold; cursor: pointer; 
@@ -168,7 +165,6 @@
         }
         .workspace-bar button:hover { background-color: var(--text-main); color: var(--panel-bg);}
 
-        /* Hiệu ứng AI chấm bài */
         #aiGradingOverlay {
             display: none; flex-direction: column; justify-content: center; align-items: center;
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -184,7 +180,6 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 86, 253, 0); }
         }
         
-        /* CỬA HÀNG VÀ MODAL */
         .modal {
             display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
             background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center;
@@ -201,7 +196,6 @@
         .item-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 20px var(--shadow-color);}
         .buy-btn { background-color: var(--gold); color: #fff; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; width: 100%; font-weight:bold; margin-top:15px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,0.5);}
 
-        /* Bảng Điểm */
         .score-board { text-align: center; }
         .score-circle {
             width: 160px; height: 160px; border-radius: 50%; border: 6px solid var(--accent);
@@ -219,10 +213,18 @@
         
         .barem-title { color: var(--gold); font-weight: bold; margin-top: 10px; margin-bottom: 5px; text-transform: uppercase; font-size: 14px;}
         .barem-point { color: var(--accent); font-weight: bold;}
-
-        /* ========================================================
-           📱 RESPONSIVE CHO ĐIỆN THOẠI (MOBILE OPTIMIZATION)
-           ======================================================== */
+/* --- GIAO DIỆN CHẤM BÀI MỚI --- */
+        .panel-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        .panel-tab-btn { background: transparent; border: none; color: var(--text-muted); font-weight: bold; font-size: 15px; cursor: pointer; padding: 8px 15px; border-radius: 8px; transition: 0.3s; font-family: 'Nunito', sans-serif;}
+        .panel-tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 15px var(--primary-glow); }
+        .panel-tab-btn:hover:not(.active) { background: rgba(255,255,255,0.05); color: var(--text-main); }
+        
+        .feedback-block { background: var(--box-bg); border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--border-color); overflow: hidden; }
+        .feedback-header { background: rgba(0,0,0,0.2); padding: 15px 20px; font-weight: bold; color: var(--gold); border-bottom: 1px dashed var(--border-color); display: flex; justify-content: space-between;}
+        .user-text-box { padding: 15px 20px; background: rgba(255,255,255,0.02); font-style: italic; color: var(--text-muted); border-bottom: 1px solid var(--border-color); font-size: 15px; line-height: 1.6;}
+        .ai-text-box { padding: 15px 20px; font-size: 15px; line-height: 1.6; }
+        .ai-text-box .pros { color: #3498db; margin-bottom: 8px; }
+        .ai-text-box .cons { color: #e74c3c; }
         @media (max-width: 768px) {
             header { flex-direction: column; padding: 15px; gap: 15px; }
             .top-menu { flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -236,38 +238,82 @@
 
             .workspace-bar { flex-direction: column; gap: 12px; text-align: center; }
             
-            .workspace { 
-                display: block; 
-                overflow-y: auto; 
-                padding: 10px;
-            }
-            .exam-paper { 
-                width: 100%; 
-                margin-bottom: 15px; 
-                padding: 20px 15px; 
-                font-size: 16px; 
-                overflow-y: visible; 
-                max-height: none;
-            }
-            .answer-sheet { 
-                width: 100%; 
-                overflow-y: visible; 
-            }
-            .submit-btn {
-                position: static; /* Bỏ sticky trên mobile để tránh vướng bàn phím */
-                border-radius: 8px;
-            }
+            .workspace { display: block; overflow-y: auto; padding: 10px; }
+            .exam-paper { width: 100%; margin-bottom: 15px; padding: 20px 15px; font-size: 16px; overflow-y: visible; max-height: none; }
+            .answer-sheet { width: 100%; overflow-y: visible; }
+            .submit-btn { position: static; border-radius: 8px; }
 
             .shop-items { grid-template-columns: 1fr; }
             .modal-content { padding: 25px 15px; width: 95%; margin: 10px; }
             .score-circle { width: 120px; height: 120px; font-size: 35px; }
             .score-row { flex-direction: column; align-items: flex-start; gap: 5px; }
         }
+        /* --- HIỆU ỨNG TỜ GIẤY IN CHO ĐỀ BÀI --- */
+        #examContent {
+            background-color: #fdfbf7 !important; /* Màu giấy in */
+            color: #0b0c10 !important; /* Chữ đen */
+            padding: 35px 40px; 
+            border-radius: 4px; /* Bo góc nhẹ như tờ A4 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); /* Đổ bóng 3D nổi bần bật trên nền tối */
+            margin-top: 15px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Chỉnh phần trích đoạn văn bản bên trong tờ giấy */
+        #examContent .exam-passage {
+            background-color: rgba(0, 0, 0, 0.04) !important;
+            border-left: 5px solid #444 !important;
+            color: #111 !important;
+        }
+
+        /* Ép các tiêu đề (I. ĐỌC HIỂU...) thành màu đậm để không bị chói trên nền trắng */
+        #examContent h3 { 
+            color: #8e44ad !important; /* Đổi màu dạ quang thành màu Tím Đậm */
+        }
+        /* --- HIỆU ỨNG TỜ GIẤY IN CHO CẢ ĐỀ BÀI VÀ BAREM --- */
+        #examContent, #baremContent {
+            background-color: #fdfbf7 !important; /* Màu giấy in */
+            color: #0b0c10 !important; /* Chữ đen tối đa */
+            padding: 35px 40px; 
+            border-radius: 4px; /* Bo góc nhẹ như tờ A4 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); /* Đổ bóng 3D nổi bật */
+            margin-top: 15px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        /* Chỉnh phần trích đoạn văn bản trong đề thi */
+        #examContent .exam-passage {
+            background-color: rgba(0, 0, 0, 0.04) !important;
+            border-left: 5px solid #444 !important;
+            color: #111 !important;
+        }
+
+        /* Ép tiêu đề Đề thi thành màu Tím đậm */
+        #examContent h3 { 
+            color: #8e44ad !important; 
+        }
+
+        /* --- TINH CHỈNH MÀU SẮC RIÊNG CHO BAREM TRÊN NỀN TRẮNG --- */
+        #baremContent .solution-box {
+            background-color: rgba(0, 0, 0, 0.03) !important; /* Nền xám nhạt dịu mắt */
+            border-left: 4px solid #8e44ad !important; /* Viền tím đậm */
+            color: #222 !important; /* Chữ xám đen */
+        }
+        
+        #baremContent .barem-title {
+            color: #d35400 !important; /* Tiêu đề phần (I, II) đổi sang màu Cam đậm */
+        }
+        
+        #baremContent .barem-point {
+            color: #2980b9 !important; /* Điểm số (0.5đ, 1.0đ) đổi sang màu Xanh dương đậm */
+        }
     </style>
 </head>
 <body>
 
+    
     <header>
+       
         <a href="#" class="logo" onclick="goBackToMainMenu()">EDUVERSE <span>VĂN</span></a>
         <div class="top-menu">
             <button class="theme-btn" onclick="toggleTheme()">🌓 Giao Diện</button>
@@ -298,19 +344,26 @@
         </div>
 
         <div class="workspace">
-            <div class="exam-paper" id="examContent"></div>
-
-            <div class="exam-paper loading-overlay" id="loadingScreen">
-                <h2 style="font-family: 'Segoe UI'; margin-top: 50px; color: var(--accent); letter-spacing: 2px;">ĐANG BIÊN SOẠN VĂN BẢN...</h2>
-                <p style="color: var(--text-main);">AI đang trích xuất ngữ liệu và thiết lập ma trận câu hỏi...</p>
-                <div style="font-size: 60px; margin-top: 40px; animation: spin 2s linear infinite;">📖</div>
+            <div class="exam-paper" id="leftPanel">
+                <div class="panel-tabs" id="leftTabs" style="display: none;">
+                    <button class="panel-tab-btn active" id="tabExam" onclick="switchLeftTab('exam')">📖 Đề Bài</button>
+                    <button class="panel-tab-btn" id="tabBarem" onclick="switchLeftTab('barem')">🎯 Barem Chấm</button>
+                </div>
+                <div id="examContent"></div>
+                <div id="baremContent" style="display: none; margin-top: 20px;"></div>
+                
+                <div class="loading-overlay" id="loadingScreen" style="display: none;">
+                    <h2 style="font-family: 'Segoe UI'; margin-top: 50px; color: var(--accent); letter-spacing: 2px;">ĐANG BIÊN SOẠN VĂN BẢN...</h2>
+                    <p style="color: var(--text-main);">AI đang trích xuất ngữ liệu và thiết lập ma trận câu hỏi...</p>
+                    <div style="font-size: 60px; margin-top: 40px; animation: spin 2s linear infinite;">📖</div>
+                </div>
             </div>
 
             <div class="answer-sheet" id="answerSheetContainer">
                 <div id="aiGradingOverlay">
                     <div class="ai-pulse"></div>
                     <h3 style="color: var(--gold); margin-top: 20px;">AI Giám Khảo Đang Đọc Bài...</h3>
-                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic; font-size: 14px;" id="aiStatusText">AI đang đau đầu khi đọc bài của bạn...</p>
+                    <p style="color: var(--text-main); text-align: center; padding: 0 20px; font-style: italic; font-size: 14px;">Đang phân tích lập luận và dò tìm ý tứ...</p>
                 </div>
                 <div id="answerFormArea"></div>
                 <button class="submit-btn" id="submitBtnFixed" onclick="submitExam()" style="display: none;">🤖 Nộp bài cho AI Chấm Điểm</button>
@@ -364,26 +417,41 @@
     </div>
 
     <script>
-        // Đổi Theme
-        function toggleTheme() {
-            document.body.classList.toggle('light-mode');
-        }
+        function toggleTheme() { document.body.classList.toggle('light-mode'); }
 
-        let currentGold = 2500;
+     
         let currentAnswerKey = { explanations: "" };
 
-        const goldDisplay = document.getElementById('gold');
+        // 1. Kiểm tra xem trong bộ nhớ trình duyệt đã có vàng chưa. 
+// Nếu có thì lấy ra dùng, nếu chưa (người mới chơi) thì tặng mặc định 2500 vàng.
+// 1. Lấy dữ liệu vàng từ LocalStorage và ép kiểu sang Số
+let savedGold = parseInt(localStorage.getItem('eduverse_gold'));
+
+// Kiểm tra: Nếu chưa từng chơi (null) HOẶC dữ liệu bị lỗi (NaN), thì tặng 2500 vàng. Nếu có thì dùng vàng đã lưu.
+let currentGold = isNaN(savedGold) ? 2500 : savedGold;
+const goldDisplay = document.getElementById('gold');
+
+// Hiển thị số vàng ngay khi vừa load trang
+goldDisplay.innerText = currentGold;
+
+// 2. Tạo một hàm dùng chung để Cập nhật & Lưu vàng
+function updateGold(amount) {
+    currentGold += amount; // Cộng hoặc trừ vàng
+    goldDisplay.innerText = currentGold; // Cập nhật lên giao diện
+    localStorage.setItem('eduverse_gold', currentGold); // Lưu ngay vào bộ nhớ trình duyệt
+}
         const shopModal = document.getElementById('shopModal');
 
         function openShop() { shopModal.style.display = 'flex'; }
         function closeShop() { shopModal.style.display = 'none'; }
         function buyItem(price) {
-            if (currentGold >= price) {
-                currentGold -= price;
-                goldDisplay.innerText = currentGold;
-                alert("Giao dịch thành công! Bạn vừa tậu vật phẩm mới.");
-            } else { alert("Không đủ vàng! Hãy cày thêm đề nhé."); }
-        }
+    if (currentGold >= price) {
+        updateGold(-price); // Trừ vàng và lưu lại ngay lập tức
+        alert("Giao dịch thành công! Bạn vừa tậu vật phẩm mới.");
+    } else { 
+        alert("Không đủ vàng! Hãy cày thêm đề nhé."); 
+    }
+}
         function closeScoreBoard() { document.getElementById('scoreModal').style.display = 'none'; goBackToMainMenu(); }
         function showSolutions() {
             document.getElementById('scoreModal').style.display = 'none';
@@ -415,9 +483,58 @@
                 document.getElementById('submitBtnFixed').style.display = 'block';
                 
                 document.getElementById('examContent').innerHTML = getTHPTLiteratureExamHTML();
-                currentAnswerKey = { 
-                    explanations: getTHPTLiteratureAnswers()
-                };
+                currentAnswerKey = { explanations: getTHPTLiteratureAnswers() };
+            } 
+            else if (type.startsWith('ai_')) {
+                document.getElementById('examContent').style.display = 'none';
+                document.getElementById('loadingScreen').style.display = 'block';
+
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                    document.getElementById('examContent').style.display = 'block';
+                    document.getElementById('submitBtnFixed').style.display = 'block';
+
+                    let generatedData = buildProceduralLiteratureExam(type); 
+                    document.getElementById('examContent').innerHTML = generatedData.html;
+                    currentAnswerKey = { explanations: generatedData.explanations };
+                }, 1500); 
+            }
+        }
+
+        function switchLeftTab(tab) {
+            document.getElementById('tabExam').classList.remove('active');
+            document.getElementById('tabBarem').classList.remove('active');
+            document.getElementById('examContent').style.display = 'none';
+            document.getElementById('baremContent').style.display = 'none';
+
+            if (tab === 'exam') {
+                document.getElementById('tabExam').classList.add('active');
+                document.getElementById('examContent').style.display = 'block';
+            } else {
+                document.getElementById('tabBarem').classList.add('active');
+                document.getElementById('baremContent').style.display = 'block';
+            }
+        }
+
+        function startExam(type) {
+            hideAllViews();
+            document.getElementById('examWorkspace').classList.add('active-view');
+            document.getElementById('submitBtnFixed').style.display = 'none';
+            
+            // Reset các tab bên trái
+            document.getElementById('leftTabs').style.display = 'none';
+            document.getElementById('baremContent').innerHTML = '';
+            switchLeftTab('exam'); 
+            
+            generateAnswerSheet(); 
+
+            if (type === 'thpt') {
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('examContent').style.display = 'block';
+                document.getElementById('submitBtnFixed').style.display = 'block';
+                
+                document.getElementById('examContent').innerHTML = getTHPTLiteratureExamHTML();
+                currentAnswerKey = { explanations: getTHPTLiteratureAnswers() };
             } 
             else if (type.startsWith('ai_')) {
                 document.getElementById('examContent').style.display = 'none';
@@ -450,102 +567,110 @@
             
             let plainBarem = currentAnswerKey.explanations.replace(/<[^>]*>?/gm, '');
 
-            let promptText = `Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia vô cùng khắt khe, công tâm.
-Hãy chấm bài làm của học sinh dựa trên Barem chuẩn bên dưới. ĐÂY LÀ YÊU CẦU BẮT BUỘC:
-- Điểm Đọc hiểu (score1): Tối đa 4.0
-- Điểm Nghị luận Xã hội (score2): Tối đa 2.0
-- Điểm Nghị luận Văn học (score3): Tối đa 4.0
-- Nếu học sinh viết lan man, lạc đề, chép lại đề, hoặc quá ngắn: CHO 0 ĐIỂM.
-
-BAREM CHUẨN CỦA BỘ GIÁO DỤC:
+            let promptText = `Bạn là một Giám khảo chấm thi Ngữ Văn THPT Quốc gia khắt khe. Chấm bài học sinh dựa trên Barem:
 ${plainBarem}
 
 BÀI LÀM CỦA HỌC SINH:
-Phần I: ${p1Text || "Không làm"}
-Phần II Câu 1: ${p2Text || "Không làm"}
-Phần II Câu 2: ${p3Text || "Không làm"}
+Phần I (Đọc hiểu - Max 4.0): ${p1Text || "Không làm"}
+Phần II Câu 1 (NLXH - Max 2.0): ${p2Text || "Không làm"}
+Phần II Câu 2 (NLVH - Max 4.0): ${p3Text || "Không làm"}
 
-CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKDOWN NÀO KHÁC BÊN NGOÀI:
+CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY (Bóc tách rõ ưu nhược điểm từng câu):
 {
-  "score1": 0.0,
-  "score2": 0.0,
-  "score3": 0.0,
-  "summary": "Tóm tắt bài làm",
-  "pros": "Ưu điểm",
-  "cons": "Nhược điểm",
-  "comment": "Nhận xét tổng quát"
+  "score1": 0.0, "pros1": "Ưu điểm câu I", "cons1": "Nhược điểm câu I",
+  "score2": 0.0, "pros2": "Ưu điểm câu II.1", "cons2": "Nhược điểm câu II.1",
+  "score3": 0.0, "pros3": "Ưu điểm câu II.2", "cons3": "Nhược điểm câu II.2",
+  "comment": "Nhận xét tổng quát toàn bài"
 }`;
 
             try {
-                // Tinh chỉnh cấu hình gọi Pollinations.ai (chuẩn OpenAI format)
                 const res = await fetch("https://text.pollinations.ai/", {
                     method: "POST",
-                    headers: { 
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
                     body: JSON.stringify({
                         messages: [
-                            { role: "system", content: "You are an API that strictly returns valid, raw JSON objects. Do not use markdown wrappers like ```json." },
+                            { role: "system", content: "You are an API that strictly returns valid, raw JSON objects. Do not use markdown." },
                             { role: "user", content: promptText }
                         ],
                         jsonMode: true,
-                        model: "openai" // Ép sử dụng model chuẩn để đảm bảo độ chính xác
+                        model: "openai"
                     })
                 });
 
-                if (!res.ok) throw new Error(`Lỗi kết nối máy chủ AI: ${res.status}`);
-                
+                if (!res.ok) throw new Error(`Lỗi AI: ${res.status}`);
                 const aiResponse = await res.text();
                 
-                // Trích xuất JSON an toàn (phòng trường hợp AI vẫn bọc markdown)
                 let jsonString = aiResponse;
                 const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
-                if (jsonMatch) {
-                    jsonString = jsonMatch[0];
-                }
+                if (jsonMatch) { jsonString = jsonMatch[0]; }
 
                 const result = JSON.parse(jsonString);
 
-                let s1 = Math.min(Math.max(parseFloat(result.score1) || 0, 0), 4.0);
-                let s2 = Math.min(Math.max(parseFloat(result.score2) || 0, 0), 2.0);
-                let s3 = Math.min(Math.max(parseFloat(result.score3) || 0, 0), 4.0);
-                
-                // Làm tròn điểm theo nấc 0.25
-                s1 = Math.round(s1 * 4) / 4;
-                s2 = Math.round(s2 * 4) / 4;
-                s3 = Math.round(s3 * 4) / 4;
-
+                // Ép điểm về nấc 0.25 và giới hạn mốc tối đa
+                let s1 = Math.round(Math.min(Math.max(parseFloat(result.score1) || 0, 0), 4.0) * 4) / 4;
+                let s2 = Math.round(Math.min(Math.max(parseFloat(result.score2) || 0, 0), 2.0) * 4) / 4;
+                let s3 = Math.round(Math.min(Math.max(parseFloat(result.score3) || 0, 0), 4.0) * 4) / 4;
                 let finalScore = s1 + s2 + s3;
 
-                document.getElementById('finalScoreDisplay').innerText = finalScore.toFixed(2);
-                document.getElementById('litScore1').innerText = `${s1.toFixed(2)} / 4.0đ`;
-                document.getElementById('litScore2').innerText = `${s2.toFixed(2)} / 2.0đ`;
-                document.getElementById('litScore3').innerText = `${s3.toFixed(2)} / 4.0đ`;
-                
-                document.getElementById('aiFeedbackArea').innerHTML = `
-                    <div class="solution-box" style="margin-top: 15px; border-color: #2ecc71;">
-                        <h4 style="margin-top: 0; color: #2ecc71;">🤖 NHẬN XÉT TỪ AI GIÁM KHẢO</h4>
-                        <p style="font-size: 14px; color: var(--text-main); margin-bottom: 8px;"><b>📌 Tóm tắt:</b> ${result.summary}</p>
-                        <p style="font-size: 14px; color: #3498db; margin-bottom: 8px;"><b>✅ Ưu điểm:</b> ${result.pros}</p>
-                        <p style="font-size: 14px; color: #e74c3c; margin-bottom: 15px;"><b>❌ Nhược điểm:</b> ${result.cons}</p>
-                        <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 0;">
-                        <p style="font-size: 15px; font-style: italic;">"${result.comment}"</p>
+                // Cộng vàng
+                let reward = Math.round(finalScore * 100) + 100;
+                if(typeof updateGold === "function") updateGold(reward);
+
+                // XÂY DỰNG GIAO DIỆN BÁO CÁO SONG SONG BÊN CỘT PHẢI
+                let reportHtml = `
+                    <div style="padding: 20px;">
+                        <h2 style="color: var(--gold); text-align: center; text-transform: uppercase; margin-top: 0;">Kết Quả Phân Tích AI</h2>
+                        <div class="score-circle" style="width: 120px; height: 120px; font-size: 35px; border-width: 4px;">${finalScore.toFixed(2)}</div>
+                        <div style="text-align: center; color: var(--gold); font-weight: bold; margin-bottom: 30px;">Thưởng: +${reward} 🪙</div>
+                        
+                        <div class="feedback-block">
+                            <div class="feedback-header"><span>Phần I. Đọc Hiểu</span> <span>${s1}/4.0đ</span></div>
+                            <div class="user-text-box"><b>Bài làm:</b> ${p1Text || "Không nộp bài."}</div>
+                            <div class="ai-text-box">
+                                <div class="pros"><b>✅ Ưu điểm:</b> ${result.pros1 || "Không có"}</div>
+                                <div class="cons"><b>❌ Nhược điểm:</b> ${result.cons1 || "Không có"}</div>
+                            </div>
+                        </div>
+
+                        <div class="feedback-block">
+                            <div class="feedback-header"><span>Phần II.1. Nghị Luận Xã Hội</span> <span>${s2}/2.0đ</span></div>
+                            <div class="user-text-box"><b>Bài làm:</b> ${p2Text || "Không nộp bài."}</div>
+                            <div class="ai-text-box">
+                                <div class="pros"><b>✅ Ưu điểm:</b> ${result.pros2 || "Không có"}</div>
+                                <div class="cons"><b>❌ Nhược điểm:</b> ${result.cons2 || "Không có"}</div>
+                            </div>
+                        </div>
+
+                        <div class="feedback-block">
+                            <div class="feedback-header"><span>Phần II.2. Nghị Luận Văn Học</span> <span>${s3}/4.0đ</span></div>
+                            <div class="user-text-box"><b>Bài làm:</b> ${p3Text || "Không nộp bài."}</div>
+                            <div class="ai-text-box">
+                                <div class="pros"><b>✅ Ưu điểm:</b> ${result.pros3 || "Không có"}</div>
+                                <div class="cons"><b>❌ Nhược điểm:</b> ${result.cons3 || "Không có"}</div>
+                            </div>
+                        </div>
+
+                        <div class="solution-box" style="border-color: #2ecc71;">
+                            <h4 style="margin-top: 0; color: #2ecc71;">💡 TỔNG QUAN TỪ GIÁM KHẢO</h4>
+                            <p style="font-style: italic; margin-bottom: 0;">"${result.comment}"</p>
+                        </div>
                     </div>
                 `;
 
-                let reward = Math.round(finalScore * 100) + 100;
-                currentGold += reward;
-                goldDisplay.innerText = currentGold;
-                document.getElementById('rewardGold').innerText = `+${reward}`;
+                // Gắn báo cáo vào cột phải & Ẩn nút Nộp bài
+                document.getElementById('answerFormArea').innerHTML = reportHtml;
+                document.getElementById('submitBtnFixed').style.display = 'none';
+                
+                // Mở tính năng Tab bên cột trái & Nhét Barem vào
+                document.getElementById('leftTabs').style.display = 'flex';
+                document.getElementById('baremContent').innerHTML = currentAnswerKey.explanations;
                 
                 overlay.style.display = 'none';
-                document.getElementById('scoreModal').style.display = 'flex';
 
             } catch (error) {
                 overlay.style.display = 'none';
                 console.error(error);
-                alert("Hệ thống AI đang quá tải hoặc phản hồi không đúng định dạng. Vui lòng thử nộp lại bài!\n\nChi tiết lỗi: " + error.message);
+                alert("Hệ thống AI đang quá tải. Vui lòng ấn nộp lại bài!\n\nLỗi: " + error.message);
             }
         }
 
@@ -554,13 +679,9 @@ CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKD
             html += `<div class="answer-box"><label>Phần I: Đọc Hiểu (4.0 điểm)</label><textarea id="litAns1" class="lit-textarea medium" placeholder="Nhập câu trả lời cho các câu hỏi đọc hiểu (Ghi rõ Câu 1, Câu 2...)..."></textarea></div>`;
             html += `<div class="answer-box"><label>Phần II - Câu 1: Nghị luận Xã hội (2.0 điểm)</label><textarea id="litAns2" class="lit-textarea medium" placeholder="Viết đoạn văn nghị luận xã hội (khoảng 200 chữ)..."></textarea></div>`;
             html += `<div class="answer-box"><label>Phần II - Câu 2: Nghị luận Văn học (4.0 điểm)</label><textarea id="litAns3" class="lit-textarea large" placeholder="Viết bài văn nghị luận văn học phân tích ngữ liệu đề bài yêu cầu..."></textarea></div>`;
-            // Nút bấm đã được đưa hẳn ra ngoài HTML chính để đảm bảo nó luôn sticky ở đáy.
             document.getElementById('answerFormArea').innerHTML = html;
         }
 
-        // =========================================================================
-        // DATA ĐỀ THI NGỮ VĂN (THPTQG 2025)
-        // =========================================================================
         function getTHPTLiteratureExamHTML() {
             return `
                 <div class="exam-header">
@@ -656,9 +777,6 @@ CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKD
             `;
         }
 
-        // =========================================================================
-        // AI GENERATOR NGỮ VĂN
-        // =========================================================================
         function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
         function getRandomArrayItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -675,10 +793,245 @@ CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKD
                     text: `Giữa sa mạc Sahara mênh mông, sau khi rơi xuống từ bầu trời, người phi công gặp gỡ một cậu bé kỳ lạ đến từ tiểu hành tinh B-612. Hoàng tử bé đã đi qua nhiều hành tinh, gặp nhiều "người lớn" kỳ quặc trước khi đặt chân xuống Trái đất và gặp con cáo. Chính tại đây, một trong những triết lý đẹp nhất về tình người đã ra đời. Con cáo nói với hoàng tử: "Hiện nay, đối với tớ, cậu chỉ là một cậu bé giống như trăm nghìn cậu bé khác. Và tớ không cần gì ở cậu. Và cậu cũng không cần gì ở tớ. Đối với cậu, tớ chỉ là một con cáo giống như trăm nghìn con cáo khác. Nhưng, nếu cậu cảm hóa tớ, đôi bên sẽ cần đến nhau. Đối với tớ, cậu sẽ là duy nhất trên đời. Đối với cậu, tớ sẽ là duy nhất trên đời..." Trước khi chia tay, con cáo tặng hoàng tử một bí mật: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được." Đây là lời nhắc nhở rằng những giá trị quan trọng nhất như tình yêu, lòng trắc ẩn và sự gắn kết không thể đo lường bằng vật chất.`,
                     q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo con cáo, điều gì sẽ xảy ra nếu hoàng tử bé "cảm hóa" nó?`, q3: `Anh/chị hiểu thế nào về khái niệm "cảm hóa" được nhắc đến trong đoạn trích?`, q4: `Phân tích ý nghĩa câu: "Người ta chỉ nhìn rõ được bằng trái tim. Những gì cốt lõi thì mắt thường không thể thấy được."`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự gắn kết và tình yêu thương</b> trong một thế giới vội vã.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích triết lý sâu sắc về tình bạn và trách nhiệm của con người đối với những gì mình đã yêu thương, gắn bó.`,
                     kwType: 'Tự sự', kwQ2: 'sẽ cần đến nhau, duy nhất trên đời', theme: 'cảm hóa, gắn kết, yêu thương, trách nhiệm'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: ÔNG GIÀ VÀ BIỂN CẢ (Ernest Hemingway)",
+                    text: `Trời sáng dần, ông lão Santiago vẫn kiên trì giữ chặt sợi dây cước. Dưới biển sâu, con cá kiếm khổng lồ – con cá đẹp nhất, lớn nhất mà ông từng thấy trong đời – đang bơi vòng quanh chiếc thuyền nhỏ. Hai bàn tay ông rớm máu vì bị cước cứa, lưng đau ê ẩm, và cơn đói khát bủa vây. Nhưng đôi mắt ông, đôi mắt màu nước biển trường tồn và không bao giờ chịu khuất phục, vẫn ánh lên một niềm tin mãnh liệt. Ông lẩm bẩm với chính mình, cũng là nói với con cá: "Ta chưa bao giờ thấy bất kỳ ai hùng dũng, duyên dáng, bình tĩnh và cao thượng hơn mi, người anh em ạ. Nhưng ta phải giết mi. Ta phải cho mi thấy một con người có thể làm được những gì và có thể chịu đựng được những gì." Khi bầy cá mập đánh mùi máu lao đến cướp đi thành quả, ông lão đã chiến đấu đến cùng bằng cây lao, bằng mái chèo gãy, bằng cả mẩu gỗ vụn. Giữa biển khơi vô tình, ông nhận ra một chân lý kiêu hãnh: "Con người không sinh ra để dành cho sự thất bại. Con người có thể bị hủy diệt nhưng không thể bị đánh bại."`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, ông lão Santiago đã khẳng định chân lý nào về con người trước sự thất bại?`, q3: `Chỉ ra và nêu tác dụng của biện pháp liệt kê khi miêu tả những thứ ông lão dùng để chiến đấu với bầy cá mập.`, q4: `Anh/chị hiểu như thế nào về câu nói: "Con người có thể bị hủy diệt nhưng không thể bị đánh bại"?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>ý chí kiên cường và thái độ không bỏ cuộc</b> của con người khi đối mặt với nghịch cảnh.`, nlvh: `Từ văn bản trên, anh/chị hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của khát vọng con người và sức mạnh của niềm tin vượt lên mọi giới hạn thể chất.`,
+                    kwType: 'Tự sự', kwQ2: 'có thể bị hủy diệt nhưng không thể bị đánh bại', theme: 'ý chí, kiên cường, khát vọng, giới hạn'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: NHỮNG NGƯỜI KHỐN KHỔ (Victor Hugo)",
+                    text: `Jean Valjean, người tù khổ sai mang số hiệu 24601, vừa mãn hạn tù nhưng đi đến đâu cũng bị xua đuổi, khinh miệt vì tờ giấy thông hành màu vàng. Giữa đêm đông lạnh giá, ông gõ cửa nhà Giám mục Myriel và được tiếp đón ân cần. Thế nhưng, bản năng sinh tồn và những đắng cay oán hận đã xui khiến Jean Valjean đánh cắp bộ chân nến bằng bạc của ân nhân rồi bỏ trốn. Khi cảnh sát bắt ông giải đến trước mặt vị Giám mục, thay vì vạch trần tên trộm, Myriel lại mỉm cười hiền từ: "Ô kìa! Tôi đã bảo anh lấy nốt hai chiếc chân nến lớn cơ mà. Nó cũng bằng bạc và được thêm hai trăm franc nữa. Tại sao anh lại để quên?". Lời nói ấy như một tia sét đánh sập bức tường tăm tối trong tâm hồn người cựu tù. Trước khi Jean Valjean bước đi, Giám mục nói nhỏ: "Người anh em của tôi, anh không còn thuộc về cái ác nữa, mà thuộc về cái thiện. Tôi đã mua lại linh hồn anh từ những tư tưởng đen tối và tinh thần hoang mang, để giao nó lại cho Thiên Chúa."`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, q2: `Theo đoạn trích, thay vì vạch trần tên trộm, Giám mục Myriel đã làm gì?`, q3: `Chi tiết "bộ chân nến bằng bạc" mang ý nghĩa biểu tượng gì trong đoạn trích?`, q4: `Phân tích ý nghĩa câu nói của Giám mục: "Tôi đã mua lại linh hồn anh từ những tư tưởng đen tối và tinh thần hoang mang, để giao nó lại cho Thiên Chúa."`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>sức mạnh cảm hóa của sự tha thứ và lòng bao dung</b> trong xã hội hiện đại.`, nlvh: `Từ đoạn trích trên, hãy viết bài văn (khoảng 600 chữ) bình luận về ánh sáng của tình thương nhân đạo và hành trình phục sinh nhân tính của con người.`,
+                    kwType: 'Tự sự', kwQ2: 'tặng thêm chân nến bạc, nói anh quên', theme: 'tha thứ, bao dung, cảm hóa, nhân tính'
+                },
+                // --- BẮT ĐẦU 10 ĐỀ TÁC PHẨM KINH ĐIỂN ---
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: ĐÔN KI-HÔ-TÊ (Miguel de Cervantes)",
+                    text: `Vừa lúc đó, họ phát hiện ra ba, bốn chục chiếc cối xay gió giữa đồng. Đôn Ki-hô-tê vừa nhìn thấy liền nói với giám mã của mình: "Vận may đang dẫn dắt chúng ta tốt hơn cả sự mong đợi; nhìn kìa, anh Xan-chô, ba chục tên khổng lồ gớm ghiếc kia, ta định giao chiến và giết chết toàn bộ bọn chúng... Đây là một cuộc chiến đấu chính đáng, và quét sạch cái giống xấu xa này khỏi mặt đất là phụng sự Chúa". Mặc cho Xan-chô ra sức can ngăn rằng đó chỉ là những chiếc cối xay gió, chàng hiệp sĩ hoang tưởng vẫn thúc con ngựa còm Rô-xi-nan-tê xông lên, thét lớn: "Đừng chạy trốn, lũ hèn nhát và đê tiện kia, bởi vì chỉ có một hiệp sĩ duy nhất đang tiến đến tấn công các ngươi đây!". Kết cục, ngọn giáo gãy nát, cả người lẫn ngựa văng ra xa, bầm dập và thê thảm. Nhưng trong tâm trí của Đôn Ki-hô-tê, thất bại này chỉ là do các pháp sư phù thủy ghen tị với vinh quang của chàng đã biến những tên khổng lồ thành cối xay gió. Chàng vẫn kiêu hãnh, không một lời rên rỉ, bởi theo luật của hiệp sĩ giang hồ, việc kêu ca vì vết thương là một điều cấm kỵ.`,
+                    q1: `Xác định phương thức biểu đạt chính của đoạn trích.`, 
+                    q2: `Theo đoạn trích, Đôn Ki-hô-tê đã nhầm tưởng những chiếc cối xay gió thành cái gì?`, 
+                    q3: `Phân tích ý nghĩa của biện pháp trào phúng thông qua hành động tấn công cối xay gió của Đôn Ki-hô-tê.`, 
+                    q4: `Chi tiết Đôn Ki-hô-tê "không một lời rên rỉ" dù bị thương nặng nề cho thấy nét tính cách nào của nhân vật này?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>ranh giới giữa lý tưởng cao đẹp và sự hoang tưởng, viển vông</b> trong cuộc sống con người.`, 
+                    nlvh: `Từ đoạn trích trên, hãy viết bài văn (khoảng 600 chữ) phân tích hình tượng nhân vật Đôn Ki-hô-tê, qua đó làm rõ bi kịch của những lý tưởng lãng mạn khi va chạm với thực tại nghiệt ngã.`,
+                    kwType: 'Tự sự', kwQ2: 'những tên khổng lồ gớm ghiếc', theme: 'lý tưởng, hoang tưởng, hiệp sĩ, thực tại và mộng tưởng'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: TỘI ÁC VÀ TRỪNG PHẠT (Fyodor Dostoevsky)",
+                    text: `Raskolnikov nằm sóng soài trên chiếc ghế xô pha tồi tàn, toàn thân run rẩy trong cơn sốt hầm hập. Vụ án mạng kinh hoàng vừa xảy ra bám riết lấy tâm trí hắn như một con quỷ hút máu. Hắn từng kiêu ngạo tự chia nhân loại thành hai loại người: "những kẻ bình thường" sinh ra chỉ để tuân phục sinh sôi, và "những người phi thường" - như Napoleon - có quyền bước qua xác chết, đập vỡ luật lệ luân lý để kiến tạo lịch sử. Tin vào học thuyết ấy, Raskolnikov đã bổ chiếc rìu xuống đầu mụ cầm đồ già nua cặn bã, tự huyễn hoặc rằng mình đang làm sạch xã hội. Nhưng giờ đây, không có vinh quang nào chờ đợi hắn, chỉ có một nỗi kinh hoàng tột độ và sự cô lập đến nghẹt thở. Hắn chợt nhận ra một sự thật tàn nhẫn: nhát rìu ấy không chỉ kết liễu mạng sống của hai người phụ nữ, mà nó đã chẻ đôi chính linh hồn hắn. Hắn không giết mụ già, mà hắn đã tự giết chính bản thân mình. Bức tường ngăn cách giữa hắn và phần còn lại của nhân loại bất ngờ mọc lên cao vút, biến hắn thành một bóng ma vật vờ ngay khi còn đang sống.`,
+                    q1: `Vấn đề trung tâm được đề cập trong đoạn trích là gì?`, 
+                    q2: `Theo học thuyết của mình, Raskolnikov tự chia nhân loại thành hai loại người nào?`, 
+                    q3: `Chỉ ra và nêu tác dụng của biện pháp ẩn dụ trong câu: "nhát rìu ấy... đã chẻ đôi chính linh hồn hắn".`, 
+                    q4: `Vì sao Raskolnikov lại cảm thấy "Bức tường ngăn cách giữa hắn và phần còn lại của nhân loại bất ngờ mọc lên cao vút"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>sức mạnh của sự cắn rứt lương tâm</b> đối với những lỗi lầm của con người.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích bi kịch tâm lý của Raskolnikov, qua đó làm nổi bật triết lý: không một mục đích cao cả nào có thể biện minh cho những phương tiện vô nhân đạo.`,
+                    kwType: 'Tâm lý / Tự sự', kwQ2: 'kẻ bình thường và người phi thường', theme: 'tội ác, lương tâm, sự trừng phạt, ranh giới đạo đức'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: GIẾT CON CHIM NHẠI (Harper Lee)",
+                    text: `Atticus thở dài, ông nhìn cô con gái nhỏ Scout bằng ánh mắt bao dung và nói bằng một giọng trầm ấm: "Con không bao giờ thực sự hiểu được một người cho đến khi con xem xét mọi việc từ góc độ của người đó... cho đến khi con chui vào trong da thịt của họ và đi lại trong đó". Đó là bài học đầu tiên và lớn nhất mà Atticus dạy cho những đứa trẻ của mình giữa bối cảnh thị trấn Maycomb đang sục sôi bởi những định kiến chủng tộc. Khi Atticus quyết định bào chữa cho Tom Robinson - một người da đen bị vu cáo hàm oan, ông đã biết trước mình sẽ thua kiện, biết trước gia đình ông sẽ phải hứng chịu búa rìu dư luận và sự mạt sát của những người hàng xóm hẹp hòi. Nhưng ông vẫn làm, bởi vì: "Trước khi cha có thể sống chung với người khác, cha phải sống chung với chính mình. Có một thứ không tuân theo nguyên tắc đa số, đó là lương tâm của con người". Bằng cách đứng lên bảo vệ một "con chim nhại" vô tội, Atticus đã trở thành ngọn hải đăng của sự chính trực giữa một đại dương của sự thù ghét và u minh.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Theo Atticus, làm thế nào để thực sự hiểu được một người?`, 
+                    q3: `Phân tích ý nghĩa của lời răn dạy: "chui vào trong da thịt của họ và đi lại trong đó".`, 
+                    q4: `Câu nói "Có một thứ không tuân theo nguyên tắc đa số, đó là lương tâm của con người" thể hiện quan điểm sống nào của nhân vật Atticus?`, 
+                    nlxh: `Viết một đoạn văn (khoảng 200 chữ) bàn về <b>lòng dũng cảm bảo vệ lẽ phải</b> trước sức ép của đám đông.`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của lòng thấu cảm và sự chính trực qua hình tượng luật sư Atticus Finch, từ đó rút ra bài học về cách đối nhân xử thế.`,
+                    kwType: 'Tự sự kết hợp nghị luận', kwQ2: 'chui vào trong da thịt của họ và đi lại trong đó', theme: 'định kiến, thấu cảm, lương tâm, chính trực'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: GATSBY VĨ ĐẠI (F. Scott Fitzgerald)",
+                    text: `Ở phía bên kia vịnh, ánh sáng xanh lục nhỏ nhoi phát ra từ cuối bến tàu nhà Daisy lấp lánh trong đêm tối. Gatsby đứng trên bãi cỏ nhà mình, hai tay dang rộng vươn về phía mặt nước tối sẫm, như thể anh muốn ôm trọn lấy ánh sáng ấy, ôm trọn lấy ảo ảnh về một tình yêu hoàn mỹ mà anh đã dành cả tuổi thanh xuân để dệt nên. Anh đã vươn lên từ bùn lầy, dấn thân vào thế giới ngầm ngập ngụa tội lỗi để xây dựng một dinh thự nguy nga, tổ chức những bữa tiệc xa hoa bậc nhất New York, tất cả chỉ để thu hút sự chú ý của người con gái ấy. Nhưng Gatsby không hiểu rằng, ánh sáng xanh ấy đã lùi xa vào dĩ vãng, và Daisy của hiện tại chỉ là một sinh thể phù phiếm, trống rỗng, được bọc trong nhung lụa của giới thượng lưu tàn nhẫn. Giấc mơ Mỹ của Gatsby rực rỡ nhưng cũng mỏng manh như một quả bóng xà phòng. Khi tiếng súng chát chúa vang lên bên hồ bơi, kết liễu cuộc đời Gatsby, nó cũng đồng thời bóp nát niềm tin vào một tình yêu thuần khiết. Anh ra đi trong sự đơn độc đến lạnh người, để lại đằng sau một xã hội quay cuồng trong những giá trị vật chất giả tạo.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Gatsby tổ chức những bữa tiệc xa hoa bậc nhất New York với mục đích gì?`, 
+                    q3: `Chi tiết "ánh sáng xanh lục" ở cuối bến tàu mang ý nghĩa biểu tượng gì đối với nhân vật Gatsby?`, 
+                    q4: `Sự tương phản giữa "những bữa tiệc xa hoa" và "sự đơn độc đến lạnh người" khi Gatsby qua đời phản ánh điều gì về xã hội đương thời?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>bi kịch của việc sống mãi trong những ảo ảnh</b> và theo đuổi những giá trị phù phiếm.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp lãng mạn nhưng đầy bi kịch của hình tượng Gatsby, qua đó bình luận về sự tan vỡ của "Giấc mơ Mỹ".`,
+                    kwType: 'Tự sự', kwQ2: 'thu hút sự chú ý của Daisy', theme: 'ảo ảnh, tình yêu, vật chất, sự vỡ mộng'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: 1984 (George Orwell)",
+                    text: `Winston Smith lén lút mở cuốn nhật ký giấu trong góc khuất của căn phòng, nơi màn hình theo dõi (telescreen) không thể vươn tới. Tay anh run rẩy cầm quản bút, bởi ở đất nước Oceania này, ngay cả việc viết ra những suy nghĩ của riêng mình cũng là một "tội ác tư tưởng" mang án tử hình. Anh nhớ về khẩu hiệu của Đảng: "Ai kiểm soát quá khứ thì kiểm soát tương lai. Ai kiểm soát hiện tại thì kiểm soát quá khứ". Công việc hàng ngày của Winston tại Bộ Sự Thật là liên tục cắt xén, bôi xóa và viết lại các bài báo cũ để lịch sử luôn khớp với những tuyên bố của Anh Cả (Big Brother). Trong thế giới ấy, ngôn ngữ bị thu hẹp dần để ngăn chặn con người có khả năng biểu đạt sự phản kháng; tình yêu bị coi là một hành vi nổi loạn; và sự thật bị bóp méo đến mức 2 cộng 2 có thể bằng 5 nếu Đảng yêu cầu như vậy. Hành động viết nhật ký của Winston, dù nhỏ bé và tuyệt vọng, là nỗ lực cuối cùng của một con người muốn níu giữ lại sự tỉnh táo, níu giữ lại những ký ức chân thực trong một xã hội đang tìm cách tẩy não và tiêu diệt tính người.`,
+                    q1: `Vấn đề trọng tâm được đề cập trong đoạn trích là gì?`, 
+                    q2: `Công việc hàng ngày của Winston tại Bộ Sự Thật là làm gì?`, 
+                    q3: `Phân tích ý nghĩa của khẩu hiệu: "Ai kiểm soát quá khứ thì kiểm soát tương lai. Ai kiểm soát hiện tại thì kiểm soát quá khứ".`, 
+                    q4: `Theo anh/chị, việc "ngôn ngữ bị thu hẹp dần" dẫn đến hậu quả nghiêm trọng nào cho con người?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>giá trị của sự thật và tư duy độc lập</b> trong thời đại bùng nổ thông tin (và tin giả) hiện nay.`, 
+                    nlvh: `Từ đoạn trích trên, hãy viết bài văn (khoảng 600 chữ) phân tích bi kịch của con người khi bị tước đoạt quyền tự do tư tưởng và ý nghĩa của sự phản kháng để bảo vệ nhân tính.`,
+                    kwType: 'Tự sự / Miêu tả tâm lý', kwQ2: 'cắt xén, bôi xóa và viết lại các bài báo cũ', theme: 'sự thật, tự do tư tưởng, thao túng, phản kháng'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: FRANKENSTEIN (Mary Shelley)",
+                    text: `Vào một đêm tháng Mười một ảm đạm, Victor Frankenstein đứng trước hình hài khổng lồ chắp vá từ những mảnh thi thể mà anh đã hao tâm tổn trí suốt hai năm ròng rã để tạo ra. Khi tia chớp xé toạc bầu trời và dòng điện truyền qua cỗ máy, sinh vật ấy mở bừng con mắt vàng đục ngầu, thở một hơi nặng nhọc và chân tay bắt đầu co giật. Đáng lẽ phải vui sướng vì đã chinh phục được cái chết và đoạt lấy quyền năng của Thượng đế, Victor lại lùi lại trong sự kinh tởm và hoảng loạn tột độ. Giấc mơ vĩ đại của anh, khi hóa thành xương thịt, lại trở thành một con quái vật gớm ghiếc. Sự hèn nhát đã khiến Victor bỏ chạy, bỏ rơi sinh linh vừa mới chào đời, không cho nó một cái tên, không cho nó tình yêu thương hay sự dẫn dắt. Sinh vật ấy, ban đầu vốn mang một tâm hồn khao khát cái thiện, nhưng trước sự xua đuổi tàn nhẫn của đấng sáng tạo và ánh mắt kinh hãi của loài người, nó đã biến thành một con quỷ mang lòng thù hận, gieo rắc sự tang tóc đẫm máu cho chính gia đình Victor. Khát vọng ngông cuồng vượt qua ranh giới tự nhiên cuối cùng đã tự tay đào mồ chôn vùi kẻ sáng tạo ra nó.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Phản ứng của Victor Frankenstein khi sinh vật của anh ta vừa sống dậy là gì?`, 
+                    q3: `Chỉ ra nguyên nhân sâu xa biến sinh vật (vốn khao khát cái thiện) trở thành một con quỷ thù hận.`, 
+                    q4: `Tác giả muốn gửi gắm thông điệp gì qua việc để "kẻ sáng tạo bị hủy diệt bởi chính tạo vật của mình"?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>trách nhiệm đạo đức của con người đối với những thành tựu khoa học - công nghệ</b> (như Trí tuệ nhân tạo, nhân bản vô tính...).`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) phân tích bi kịch của nhân vật Victor Frankenstein, từ đó bàn luận về ranh giới giữa khát vọng khoa học chân chính và sự kiêu ngạo muốn chối bỏ các quy luật tự nhiên.`,
+                    kwType: 'Tự sự', kwQ2: 'lùi lại trong sự kinh tởm và hoảng loạn tột độ, bỏ chạy', theme: 'tham vọng, đạo đức khoa học, trách nhiệm, bi kịch'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: ROMEO VÀ JULIET (William Shakespeare)",
+                    text: `Đứng trên ban công trong đêm tĩnh lặng của thành Verona, Juliet thở dài thầm gọi tên người yêu mà không biết Romeo đang ẩn mình ngay dưới vườn cây: "Romeo, chàng Romeo ơi! Sao chàng lại là Romeo? Chàng hãy từ bỏ tên cha, từ bỏ tên họ của chàng đi; hoặc nếu không, chàng hãy thề là yêu em, rồi em sẽ không còn là người nhà Capulet nữa". Hai dòng họ Montague và Capulet mang mối thù truyền kiếp, máu đã đổ trên đường phố, nhưng tình yêu của đôi trẻ lại nảy mầm rực rỡ từ chính mảnh đất cằn cỗi đầy hận thù ấy. Juliet băn khoăn về những rào cản vô hình do xã hội áp đặt: "Cái tên có nghĩa lý gì cơ chứ? Bông hồng kia, giá chúng ta gọi bằng một cái tên khác thì hương thơm cũng vẫn ngọt ngào như thế. Romeo cũng vậy, nếu chàng không gọi là Romeo thì những vẻ đẹp mười phân vẹn mười của chàng vẫn không hề sứt mẻ". Bằng lý lẽ của một trái tim nồng nhiệt, Juliet đã phủ nhận sự ràng buộc của những cái tên, của những định kiến dòng tộc để vươn tới cái lõi thực sự của tình người. Tình yêu của họ mang một vẻ đẹp bi tráng, rọi một luồng ánh sáng chói lòa vào màn đêm của sự thù hận mù quáng.`,
+                    q1: `Đoạn trích trên sử dụng phương thức biểu đạt chính nào?`, 
+                    q2: `Juliet đã đưa ra yêu cầu gì đối với Romeo để họ có thể đến được với nhau?`, 
+                    q3: `Phân tích sức gợi của hình ảnh so sánh: "Bông hồng kia, giá chúng ta gọi bằng một cái tên khác thì hương thơm cũng vẫn ngọt ngào như thế".`, 
+                    q4: `Việc đôi tình nhân trẻ sẵn sàng vứt bỏ "cái tên" (dòng họ) phản ánh khát vọng gì của con người thời kỳ Phục Hưng?`, 
+                    nlxh: `Viết một đoạn văn (khoảng 200 chữ) bàn về <b>sức mạnh của tình yêu thương trong việc hóa giải những định kiến, thù hận</b>.`, 
+                    nlvh: `Từ đoạn trích trên, hãy viết bài văn (khoảng 600 chữ) phân tích khát vọng tự do yêu đương của Juliet và thông điệp nhân văn sâu sắc mà Shakespeare gửi gắm về chiến thắng của tình yêu trước rào cản phong kiến.`,
+                    kwType: 'Biểu cảm kết hợp tự sự / nghị luận', kwQ2: 'từ bỏ tên họ, hoặc thề yêu nàng để nàng từ bỏ họ nhà mình', theme: 'tình yêu, thù hận, định kiến, khát vọng tự do'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: BẮT TRẺ ĐỒNG XANH (J.D. Salinger)",
+                    text: `Cậu thiếu niên Holden Caulfield lang thang khắp New York với một tâm hồn đầy thương tích sau khi bị đuổi học khỏi trường dự bị Pencey. Cậu nhìn thế giới người lớn với sự chán ghét tột độ, bởi ở đâu cậu cũng chỉ thấy sự "giả dối" (phony), thói đạo đức giả và sự phù phiếm. Khi cô em gái nhỏ Phoebe hỏi cậu thực sự muốn làm gì trong đời, Holden đã miêu tả một ảo ảnh kỳ lạ: Cậu tưởng tượng có hàng ngàn đứa trẻ đang chơi đùa trên một cánh đồng lúa mạch rộng lớn. Ngay rìa cánh đồng là một vách đá dốc đứng nguy hiểm. Holden đứng ở đó, và nhiệm vụ duy nhất của cậu là "bắt lấy những đứa trẻ" nếu chúng chạy vô ý thức về phía mép vực. Cậu muốn làm "người bắt trẻ đồng xanh". Cánh đồng lúa mạch là biểu tượng của tuổi thơ ngây thơ, thuần khiết; còn vách đá chính là ranh giới rớt xuống thế giới người lớn đầy rẫy sự lừa lọc, đánh mất đi sự chân thật. Giấc mơ của Holden thật đẹp đẽ nhưng cũng chứa đựng một nỗi tuyệt vọng tột cùng: cậu muốn đóng băng thời gian, bảo vệ sự trong sáng của trẻ thơ, nhưng bản thân cậu lại đang chơi vơi, lạc lõng và không thể tìm thấy sợi dây kết nối với thực tại.`,
+                    q1: `Xác định thao tác lập luận chính.`, 
+                    q2: `Holden Caulfield đã cảm thấy thế nào khi nhìn vào thế giới của người lớn?`, 
+                    q3: `Chỉ ra ý nghĩa biểu tượng của "cánh đồng lúa mạch" và "vách đá dốc đứng" trong giấc mơ của Holden.`, 
+                    q4: `Tại sao giấc mơ làm "người bắt trẻ đồng xanh" của Holden lại được coi là chứa đựng "một nỗi tuyệt vọng tột cùng"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>khủng hoảng tâm lý và cảm giác lạc lõng</b> của giới trẻ khi chập chững bước vào thế giới người lớn.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích ý nghĩa hình tượng "người bắt trẻ đồng xanh", qua đó làm rõ bi kịch của sự trưởng thành và khát vọng gìn giữ những giá trị chân thực.`,
+                    kwType: 'Phân tích / Bình luận', kwQ2: 'chán ghét tột độ, thấy toàn sự giả dối, đạo đức giả', theme: 'ngây thơ, trưởng thành, giả dối, sự lạc lõng'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: MOBY-DICK - CÁ VOI TRẮNG (Herman Melville)",
+                    text: `Con tàu Pequod rẽ sóng ra khơi, không phải để theo đuổi những khoang dầu cá mập lợi nhuận, mà để phục vụ cho sự ám ảnh điên cuồng của Thuyền trưởng Ahab. Một chân bị nghiền nát bởi con cá voi trắng khổng lồ Moby Dick, Ahab đã biến nỗi đau thể xác thành một lòng hận thù rực lửa, thề sẽ săn lùng con quái vật ấy cho đến tận cùng các đại dương. Ông ta rước toàn bộ thủy thủ đoàn vào cuộc thập tự chinh đẫm máu của riêng mình. Moby Dick không chỉ là một loài sinh vật biển; bộ da trắng toát, vô cảm và sức mạnh không thể đo lường của nó là biểu tượng cho sức mạnh tự nhiên mù quáng, là định mệnh bí ẩn và tàn khốc của vũ trụ. Ahab, với cái chân giả làm bằng xương cá voi gõ nhịp trên boong tàu, đại diện cho cái tôi kiêu ngạo của con người muốn thách thức đấng tối cao, muốn khuất phục tự nhiên. Nhưng khi mũi lao cuối cùng được phóng đi, sợi dây thừng cuộn chặt lấy cổ Ahab, kéo ông chìm xuống đáy biển đen ngòm cùng con cá voi trắng. Sự sụp đổ của chiếc tàu Pequod là bản thiên tình ca bi tráng về sự nhỏ bé của con người trước thiên nhiên kỳ vĩ, và là lời cảnh báo về cái giá phải trả cho những dục vọng và sự cuồng tín đến mù quáng.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Mục đích thực sự của chuyến ra khơi của con tàu Pequod là gì?`, 
+                    q3: `Phân tích lớp nghĩa biểu tượng của con cá voi trắng "Moby Dick" được nhắc đến trong đoạn trích.`, 
+                    q4: `Cái chết của Thuyền trưởng Ahab mang lại ý nghĩa sâu sắc nào về mối quan hệ giữa con người và tự nhiên?`, 
+                    nlxh: `Viết một đoạn văn (khoảng 200 chữ) bàn về <b>tác hại của lòng hận thù và sự ám ảnh mù quáng</b> đối với tâm hồn con người.`, 
+                    nlvh: `Từ văn bản trên, viết bài văn (khoảng 600 chữ) phân tích tính chất bi tráng trong cuộc đối đầu giữa Thuyền trưởng Ahab và con cá voi trắng, qua đó luận bàn về khát vọng và giới hạn của con người.`,
+                    kwType: 'Tự sự kết hợp nghị luận', kwQ2: 'phục vụ sự ám ảnh điên cuồng của Ahab, săn lùng Moby Dick', theme: 'hận thù, ám ảnh, con người và thiên nhiên, giới hạn'
+                },
+                {
+                    type: "Nghị luận văn học", title: "BÀI ĐỌC: ANNA KARENINA (Leo Tolstoy)",
+                    text: `Cuốn tiểu thuyết mở đầu bằng một câu nói bất hủ: "Mọi gia đình hạnh phúc đều giống nhau, nhưng mỗi gia đình bất hạnh lại khổ đau theo một cách riêng". Anna Karenina, một người phụ nữ tuyệt đẹp, rực rỡ và thông minh, đã bị giam cầm trong một cuộc hôn nhân không tình yêu với một viên quan chức đạo mạo, lạnh lùng. Trái tim khao khát yêu thương của Anna đã bùng cháy khi gặp gỡ vị sĩ quan Vronsky quyến rũ. Cô dũng cảm vứt bỏ vỏ bọc đạo đức giả tạo của giới thượng lưu Nga thế kỷ 19 để chạy theo tiếng gọi của tình yêu đích thực. Thế nhưng, cái giá của sự tự do là quá đắt. Xã hội quý tộc từng ca tụng Anna nay quay lưng ruồng rẫy, tước đoạt đi tư cách làm mẹ của cô và đẩy cô vào vực thẳm của sự cô lập. Trong khi Vronsky vẫn được xã hội bao dung vì là đàn ông, thì Anna bị đè bẹp bởi sự kỳ thị kép, sự ghen tuông ám ảnh và cảm giác tội lỗi. Cuối cùng, bóng tối của sự tuyệt vọng đã dẫn lối cho Anna gieo mình xuống đường ray xe lửa băng giá. Chuyến tàu sắt nghiến nát thi thể nàng cũng chính là hình ảnh ẩn dụ cho cỗ máy xã hội vô tình, tàn nhẫn đã nghiến nát quyền được mưu cầu hạnh phúc cá nhân của người phụ nữ.`,
+                    q1: `Câu nói bất hủ mở đầu cuốn tiểu thuyết của Leo Tolstoy là gì?`, 
+                    q2: `Xã hội quý tộc Nga đã đối xử với Anna như thế nào khi cô quyết định chạy theo tình yêu?`, 
+                    q3: `Phân tích ý nghĩa ẩn dụ của chi tiết "Chuyến tàu sắt nghiến nát thi thể nàng" ở cuối đoạn trích.`, 
+                    q4: `Sự đối lập trong cách xã hội phán xét Anna và Vronsky phản ánh hiện thực bất công nào của thời đại đó?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>quyền được theo đuổi hạnh phúc cá nhân và sự phán xét tàn nhẫn của búa rìu dư luận</b>.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) phân tích bi kịch của nhân vật Anna Karenina, từ đó nêu bật giá trị nhân đạo sâu sắc và tiếng nói tố cáo định kiến xã hội của nhà văn Tolstoy.`,
+                    kwType: 'Mọi gia đình hạnh phúc đều giống nhau...', kwQ2: 'quay lưng ruồng rẫy, tước đoạt tư cách làm mẹ, đẩy vào sự cô lập', theme: 'khát vọng hạnh phúc, định kiến xã hội, bi kịch nữ giới, dư luận'
                 }
+                // --- KẾT THÚC 10 ĐỀ TÁC PHẨM KINH ĐIỂN ---
             ];
 
             let normalTopics = [
+                // --- 10 BÀI ĐỌC MỚI BIÊN SOẠN ---
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: KỶ NGUYÊN MÁY MÓC VÀ HƠI ẤM CON NGƯỜI",
+                    text: `Chúng ta đang bước vào một kỷ nguyên mà trí tuệ nhân tạo và các hệ thống tự động hóa không còn là câu chuyện viễn tưởng. Những con robot, những thuật toán tinh vi có thể học hỏi, ghi nhớ hàng triệu dữ liệu chỉ trong chớp mắt, giải quyết những bài toán mà con người phải mất hàng thế kỷ mới tìm ra. Thế nhưng, giữa sự trỗi dậy mạnh mẽ của máy móc, có một câu hỏi lớn được đặt ra: Điều gì làm nên giá trị đích thực của con người? Máy móc có thể tính toán quỹ đạo của một vì sao, nhưng chúng không thể biết rung động trước một bình minh rực rỡ. Hệ thống camera giám sát có thể nhận diện khuôn mặt, nhưng không thể hiểu được những giọt nước mắt ẩn sâu trong ánh mắt của một người mẹ chờ con. Sự tiến bộ của công nghệ mang lại cho chúng ta sức mạnh của các "đế chế" kỹ thuật số, nhưng nếu chúng ta để máy móc thay thế cả sự thấu cảm, lòng trắc ẩn và tình yêu thương, chúng ta sẽ tự biến mình thành những cỗ máy sinh học vô hồn. Đừng để màn hình sáng rực làm mờ đi ánh sáng của nhân tính. Hãy dùng công nghệ để phục vụ con người, chứ không phải để đánh mất chính mình.`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, 
+                    q2: `Theo đoạn trích, máy móc không thể làm được những điều gì dù có khả năng tính toán quỹ đạo vì sao hay nhận diện khuôn mặt?`, 
+                    q3: `Phân tích hiệu quả của biện pháp tương phản được sử dụng trong câu: "Máy móc có thể tính toán quỹ đạo của một vì sao, nhưng chúng không thể biết rung động trước một bình minh rực rỡ".`, 
+                    q4: `Anh/chị hiểu như thế nào về lời khuyên: "Đừng để màn hình sáng rực làm mờ đi ánh sáng của nhân tính"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>tầm quan trọng của việc gìn giữ tình yêu thương, sự thấu cảm</b> trong kỷ nguyên công nghệ số.`, 
+                    nlvh: `Từ văn bản trên, anh/chị hãy viết bài văn (khoảng 600 chữ) luận bàn về mối quan hệ giữa sự phát triển của công nghệ và việc bảo vệ những giá trị tinh thần cốt lõi của con người.`,
+                    kwType: 'Nghị luận', kwQ2: 'rung động trước bình minh, hiểu được những giọt nước mắt', theme: 'nhân tính, công nghệ, thấu cảm, tình yêu thương'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: DẤU CHÂN CỦA NHỮNG ĐẾ CHẾ",
+                    text: `Lịch sử nhân loại là một bức tranh đồ sộ được vẽ nên bởi máu, nước mắt và cả những khát vọng ngông cuồng nhất của con người. Hàng ngàn năm qua, từ phương Đông huyền bí đến phương Tây xa xôi, biết bao đế chế đã trỗi dậy rồi sụp đổ. Những thành quách nguy nga, những đội quân hùng hậu từng gieo rắc nỗi khiếp sợ khắp các lục địa, cuối cùng cũng chỉ còn lại những đống tro tàn hoang lạnh dưới lớp bụi thời gian. Sự sụp đổ của các triều đại vĩ đại dạy cho chúng ta một bài học sâu sắc về sự hữu hạn của quyền lực và vật chất. Không có một sức mạnh bạo tàn nào có thể tồn tại mãi mãi nếu nó đi ngược lại với đạo lý và lòng dân. Thứ duy nhất vượt qua được sự tàn phá của thời gian, không phải là những thanh gươm hay những chiến hạm khổng lồ, mà chính là những giá trị văn hóa, nghệ thuật và tinh thần nhân văn cao đẹp. Nhìn về quá khứ để thấy rằng, xây dựng một "đế chế" thực sự không nằm ở việc chinh phục được bao nhiêu vùng đất, mà nằm ở việc ta gieo mầm được bao nhiêu hạt giống thiện lành cho thế hệ mai sau.`,
+                    q1: `Xác định thao tác lập luận chính được sử dụng.`, 
+                    q2: `Theo tác giả, thứ gì có thể vượt qua được sự tàn phá của thời gian?`, 
+                    q3: `Việc nhắc đến "những thành quách nguy nga, những đội quân hùng hậu" cuối cùng chỉ còn là "đống tro tàn" mang ý nghĩa gì?`, 
+                    q4: `Anh/chị có đồng ý với quan điểm "xây dựng một đế chế thực sự... nằm ở việc ta gieo mầm được bao nhiêu hạt giống thiện lành cho thế hệ mai sau" không? Vì sao?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về <b>giá trị của những cống hiến bền vững</b> (những hạt giống thiện lành) mà mỗi cá nhân để lại cho xã hội.`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) phân tích bài học lịch sử sâu sắc về sự hữu hạn của vật chất, quyền lực và sự bất tử của những giá trị tinh thần nhân văn.`,
+                    kwType: 'Bình luận / Phân tích', kwQ2: 'giá trị văn hóa, nghệ thuật và tinh thần nhân văn', theme: 'cống hiến, giá trị bền vững, hữu hạn, lịch sử'
+                },
+                {
+                    type: "Tự sự", title: "BÀI ĐỌC: BÃO TÁP VÀ BẢN LĨNH NGƯỜI ĐI BIỂN",
+                    text: `Không một thủy thủ dạn dày kinh nghiệm nào lại trưởng thành từ những vùng biển lặng sóng. Đại dương mênh mông luôn ẩn chứa cả vẻ đẹp kỳ vĩ lẫn những cơn thịnh nộ đáng sợ. Khi con tàu lênh đênh giữa ngàn khơi, đối mặt với những cơn bão đêm đen kịt, những con sóng bạc đầu sừng sững như muốn nuốt chửng mọi thứ, đó chính là lúc bản lĩnh của con người được thử thách khắc nghiệt nhất. Trong những giờ phút sinh tử ấy, sự hoảng loạn đồng nghĩa với cái chết. Người thuyền trưởng vĩ đại không phải là người có thể cầu xin bão tố dừng lại, mà là người biết nắm chặt bánh lái, nhìn thẳng vào tâm bão và tìm ra con đường sống sót. Cuộc đời của mỗi chúng ta cũng là một chuyến hải trình dài đằng đẵng. Sẽ có những lúc ta phải đi qua những "vùng biển" đầy bất trắc, đối mặt với sự phản bội, thất bại và những nỗi đau không thể gọi tên. Nhưng hãy nhớ rằng, những vết sẹo do bão táp để lại chính là tấm huân chương kiêu hãnh nhất của lòng quả cảm. Đừng chọn sự an toàn hèn nhát nơi bến cảng, hãy giăng buồm và đón lấy ngọn gió của số phận.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Theo đoạn trích, thế nào là một "người thuyền trưởng vĩ đại"?`, 
+                    q3: `Phân tích tác dụng của biện pháp ẩn dụ trong câu: "Đừng chọn sự an toàn hèn nhát nơi bến cảng, hãy giăng buồm và đón lấy ngọn gió của số phận".`, 
+                    q4: `Chi tiết "những vết sẹo do bão táp để lại chính là tấm huân chương kiêu hãnh nhất" gợi cho anh/chị suy nghĩ gì?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) bàn về <b>lòng dũng cảm đối mặt với nghịch cảnh</b> (bão táp) trong cuộc sống của tuổi trẻ hiện nay.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) luận bàn về triết lý nhân sinh: gian khổ và thử thách là môi trường rèn luyện bản lĩnh con người.`,
+                    kwType: 'Tự sự kết hợp nghị luận', kwQ2: 'nắm chặt bánh lái, nhìn thẳng vào tâm bão, tìm đường sống sót', theme: 'bản lĩnh, thử thách, dũng cảm, nghịch cảnh'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: ẢO ẢNH TRONG TÂM TRÍ VÀ SỰ THẬT",
+                    text: `Não bộ con người là một cỗ máy tuyệt diệu, nhưng đôi khi, nó lại chính là kẻ lừa phỉnh tài tình nhất. Trong thế giới hiện đại, nơi thông tin bùng nổ như một trận cuồng phong, nhận thức của chúng ta thường xuyên bị thao túng bởi những ảo ảnh do chính ta tự tạo ra hoặc do hoàn cảnh tác động. Chúng ta dễ dàng tin vào những lời tâng bốc ngọt ngào, đắm chìm trong những giá trị ảo trên mạng xã hội, và dần đánh mất đi cái nhìn chân thực về bản ngã. Sự tự mãn hoặc tự ti thái quá đều là những "mê cung" giam cầm lý trí. Khi bạn nhốt mình trong cái kén của định kiến, bạn từ chối tiếp nhận ánh sáng của sự thật. Để thoát ra khỏi trò lừa gạt của tâm trí, con người cần phải trang bị cho mình một tư duy phản biện sắc bén và một thái độ khiêm nhường để học hỏi. Việc nhận thức được sự dốt nát của bản thân chính là bước đi đầu tiên trên con đường vươn tới trí tuệ. Hãy luôn đặt câu hỏi, luôn hoài nghi và quan trọng nhất là, phải có dũng khí để đối diện với những sự thật trần trụi, dù chúng không hề dễ chịu.`,
+                    q1: `Vấn đề trọng tâm được bàn luận trong văn bản là gì?`, 
+                    q2: `Theo tác giả, con người cần trang bị những gì để thoát ra khỏi trò lừa gạt của tâm trí?`, 
+                    q3: `Chỉ ra và nêu hiệu quả của biện pháp tu từ trong câu: "Sự tự mãn hoặc tự ti thái quá đều là những 'mê cung' giam cầm lý trí".`, 
+                    q4: `Anh/chị hiểu như thế nào về nhận định: "Việc nhận thức được sự dốt nát của bản thân chính là bước đi đầu tiên trên con đường vươn tới trí tuệ"?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>tầm quan trọng của tư duy phản biện</b> trong việc tiếp nhận thông tin hiện nay.`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) phân tích tầm quan trọng của việc phá bỏ định kiến, đối diện với sự thật để thấu hiểu bản ngã cá nhân.`,
+                    kwType: 'Ảo ảnh nhận thức / Sự lừa dối của tâm trí', kwQ2: 'tư duy phản biện sắc bén, thái độ khiêm nhường', theme: 'tư duy phản biện, sự thật, định kiến, trí tuệ'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: HẠT GIỐNG TRI THỨC VÀ MẢNH ĐẤT TÂM HỒN",
+                    text: `Việc học tập không đơn thuần là quá trình nhồi nhét hàng ngàn từ vựng, hay học thuộc lòng những định lý khô khan cứng nhắc. Nếu coi tri thức chỉ là những tấm thẻ ghi nhớ (flashcard) để lật qua lật lại nhằm đối phó với những kỳ thi, chúng ta mới chỉ chạm vào lớp vỏ nông cạn nhất của sự hiểu biết. Bản chất thực sự của giáo dục là ngọn lửa thắp sáng tư duy, là quá trình chuyển hóa những dòng thông tin vô tri thành trí tuệ và nhân cách. Tri thức phải được gieo xuống mảnh đất của sự tò mò, được tưới tắm bằng lòng kiên trì và nở hoa bằng những hành động thực tế mang lại giá trị cho cộng đồng. Một cái đầu chứa đầy chữ nghĩa nhưng trái tim lại lạnh nhạt vô cảm thì kiến thức ấy cũng trở nên vô dụng. Trong một thời đại mà máy móc có thể tra cứu thông tin nhanh gấp vạn lần con người, sức mạnh của chúng ta nằm ở khả năng sáng tạo, tổng hợp và ứng dụng tri thức để giải quyết những bài toán của thời đại. Đừng chỉ là những người thợ học việc của kiến thức, hãy trở thành những nghệ sĩ của tư duy.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Tác giả phê phán cách học tập nông cạn nào trong đoạn trích?`, 
+                    q3: `Việc tác giả so sánh tri thức với "ngọn lửa" và "hạt giống" mang lại hiệu quả diễn đạt gì?`, 
+                    q4: `Anh/chị hiểu thế nào về câu nói: "Đừng chỉ là những người thợ học việc của kiến thức, hãy trở thành những nghệ sĩ của tư duy"?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) bày tỏ suy nghĩ về <b>giá trị thực sự của việc học tập chủ động, sáng tạo</b> thay vì học vẹt, đối phó.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) bàn về mục đích chân chính của giáo dục và trách nhiệm học tập của thanh niên trong thời đại số.`,
+                    kwType: 'Nghị luận', kwQ2: 'nhồi nhét từ vựng, học thuộc lòng đối phó kỳ thi', theme: 'giáo dục, tri thức, tư duy sáng tạo, thực hành'
+                },
+                {
+                    type: "Tùy bút", title: "BÀI ĐỌC: NHỮNG GÓC KHUẤT CẦN ĐƯỢC CHĂM SÓC",
+                    text: `Cuộc sống hiện đại đẩy con người vào một guồng quay hối hả, nơi chúng ta thường trực nhìn vào màn hình điện thoại hơn là nhìn vào mắt những người thân yêu. Chúng ta bận rộn xây dựng những mối quan hệ xã giao bên ngoài mà quên mất rằng, ngay trong chính ngôi nhà của mình, có những góc khuất đang chìm trong sự cô đơn. Bạn có nhận ra nếp nhăn trên trán cha ngày một hằn sâu? Bạn có để ý tiếng ho khe khẽ của mẹ giữa đêm khuya thanh vắng? Sự quan tâm thực sự không chỉ là những món quà đắt tiền trong các dịp lễ tết, mà là sự nhạy cảm, tinh tế để nhận ra những bất thường nhỏ bé nhất của người thân. Có những nỗi đau không được thốt thành lời, có những sự suy sụp diễn ra trong câm lặng. Việc thiết lập những "hệ thống" giám sát từ xa có thể giúp ta an tâm về mặt an toàn thể chất, nhưng không một máy móc nào có thể thay thế được cái nắm tay ấm áp, lời hỏi han ân cần. Hãy biến đôi mắt của bạn thành chiếc "camera" chứa đựng tình yêu thương, để có thể nhìn thấu và xoa dịu những mảnh hồn đang cần được chở che.`,
+                    q1: `Xác định thao tác lập luận chính.`, 
+                    q2: `Theo đoạn trích, sự quan tâm thực sự đối với người thân là gì?`, 
+                    q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ câu hỏi tu từ trong đoạn văn.`, 
+                    q4: `Tại sao tác giả lại cho rằng: "việc thiết lập những hệ thống giám sát từ xa... không một máy móc nào có thể thay thế được cái nắm tay ấm áp"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>sự vô cảm lạnh nhạt giữa những người thân</b> trong các gia đình hiện đại.`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) bình luận về sức mạnh của sự thấu cảm, quan tâm chân thành giữa người với người trong xã hội bộn bề lo toan.`,
+                    kwType: 'Phân tích / Bình luận', kwQ2: 'sự nhạy cảm, tinh tế nhận ra bất thường nhỏ bé nhất', theme: 'gia đình, quan tâm, vô cảm, tình yêu thương'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: TÀI SẢN LỚN NHẤT CỦA ĐỜI NGƯỜI",
+                    text: `Có một câu ngạn ngữ cổ phương Tây nói rằng: "Thanh xuân là một món quà vô giá, nhưng thật đáng tiếc lại bị lãng phí vào tay những người trẻ". Tuổi trẻ thường được ban tặng cho một sức khỏe dồi dào, những ước mơ táo bạo và một quỹ thời gian tưởng chừng như vô tận. Sự dư dả đó khiến nhiều người nảy sinh tâm lý ỷ lại, trì hoãn và sa đà vào những cám dỗ phù phiếm. Họ từ chối đối mặt với những khó khăn, ngại ngần trước những thử thách đòi hỏi sự hy sinh và nỗ lực bền bỉ. Nhưng thời gian là một kẻ trộm lặng lẽ và tàn nhẫn nhất, nó tước đoạt tuổi thanh xuân mà không một lời báo trước. Khi ngoảnh lại, những người từng kiêu ngạo vì tuổi trẻ chợt nhận ra mình chỉ còn lại hai bàn tay trắng và những tiếng thở dài tiếc nuối. Tài sản lớn nhất của đời người không phải là số dư trong tài khoản ngân hàng, mà là những trải nghiệm sâu sắc, những lần vấp ngã rồi tự đứng lên, và những cống hiến không mệt mỏi trong những năm tháng rực rỡ nhất của cuộc đời. Hãy khắc tên mình lên bầu trời bằng sự nỗ lực, thay vì viết chúng trên cát để rồi bị sóng biển cuốn trôi.`,
+                    q1: `Đoạn trích bàn về vấn đề gì?`, 
+                    q2: `Theo tác giả, "tài sản lớn nhất của đời người" là gì?`, 
+                    q3: `Nêu hiệu quả của phép nhân hóa: "thời gian là một kẻ trộm lặng lẽ và tàn nhẫn nhất".`, 
+                    q4: `Ý nghĩa của hình ảnh đối lập "khắc tên mình lên bầu trời" và "viết chúng trên cát" là gì?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>tác hại của lối sống trì hoãn, ỷ lại</b> ở một bộ phận thanh niên hiện nay.`, 
+                    nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) bàn luận về cách người trẻ nên quản trị thời gian và kiến tạo giá trị bản thân trong những năm tháng thanh xuân.`,
+                    kwType: 'Thái độ sống của tuổi trẻ', kwQ2: 'trải nghiệm, vấp ngã tự đứng lên, cống hiến', theme: 'thanh xuân, trì hoãn, trải nghiệm, nỗ lực'
+                },
+                {
+                    type: "Thơ", title: "BÀI ĐỌC: BÀI THƠ CỦA NHỮNG VẾT THƯƠNG",
+                    text: `Người ta thường giấu giếm những vết xước<br>Sợ người đời nhìn thấy lại cười chê<br>Sợ yếu mềm phơi bày giữa lối về<br>Nên cứ thế khoác nụ cười giả tạo.<br><br>Nhưng bạn hỡi, cuộc đời là giông bão<br>Ai đi qua mà chẳng vướng rêu phong?<br>Những vấp ngã là lửa thử đạn đồng<br>Để tôi luyện một tâm hồn sắt đá.<br><br>Vết thương kia dẫu đớn đau tơi tả<br>Cũng chính là huy chương của tháng ngày<br>Chỉ những kẻ trốn chạy sự đắng cay<br>Mới vĩnh viễn là mầm cây không lớn.<br><br>Hãy cứ đau, cứ ngả nghiêng, chao chao<br>Để ngày mai ta đứng vững, tự hào.`,
+                    q1: `Xác định thể thơ của văn bản.`, 
+                    q2: `Theo khổ thơ đầu, vì sao "người ta thường giấu giếm những vết xước"?`, 
+                    q3: `Phân tích ý nghĩa của hình ảnh so sánh: "Vết thương kia... / Cũng chính là huy chương của tháng ngày".`, 
+                    q4: `Thông điệp sâu sắc nhất anh/chị rút ra từ hai câu cuối là gì?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>ý nghĩa của những thất bại, vấp ngã</b> trong quá trình trưởng thành.`, 
+                    nlvh: `Từ bài thơ trên, hãy viết bài văn (khoảng 600 chữ) phân tích vẻ đẹp của lòng dũng cảm khi con người dám đối diện với tổn thương và biến nó thành sức mạnh.`,
+                    kwType: 'Thơ tự do', kwQ2: 'Sợ người đời cười chê, sợ phơi bày sự yếu mềm', theme: 'vết thương, thất bại, dũng cảm, trưởng thành'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: SỨC NẶNG CỦA NHỮNG HÀNH ĐỘNG CÂM LẶNG",
+                    text: `Thế giới của chúng ta đang tràn ngập những lời nói. Người ta dễ dàng lên mạng xã hội để rao giảng đạo lý, tuyên bố những lý tưởng to tát, hay hứa hẹn những điều vĩ đại. Lời nói thì nhẹ bẫng, nhưng để biến chúng thành hiện thực lại cần một sức mạnh phi thường. Thói quen nói nhiều làm ít đang dần biến một bộ phận người trẻ thành những kẻ "khổng lồ về tư tưởng nhưng lùn tịt về hành động". Họ mộng tưởng về một tương lai huy hoàng nhưng lại lười biếng trong việc thức dậy sớm và rèn luyện kỹ năng mỗi ngày. Thành công chưa bao giờ là kết quả của những bài diễn văn hoa mỹ. Nó được bồi đắp từ những giọt mồ hôi âm thầm, từ những nỗ lực không ngừng nghỉ trong bóng tối khi không ai hay biết. Một hành động nhỏ bé nhưng thiết thực còn có sức ảnh hưởng gấp ngàn lần những lời hô hào sáo rỗng. Đã đến lúc chúng ta cần phải bớt nói lại, học cách im lặng và bắt tay vào công việc. Chỉ có hành động mới tạo ra sự thay đổi, và chỉ có kết quả mới là minh chứng đanh thép nhất cho giá trị của một con người.`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản.`, 
+                    q2: `Tác giả đã chỉ ra thói quen tiêu cực nào của một bộ phận người trẻ hiện nay?`, 
+                    q3: `Việc sử dụng cụm từ "khổng lồ về tư tưởng nhưng lùn tịt về hành động" mang lại hiệu quả diễn đạt gì?`, 
+                    q4: `Anh/chị hiểu như thế nào về câu nói: "Thành công chưa bao giờ là kết quả của những bài diễn văn hoa mỹ"?`, 
+                    nlxh: `Viết một đoạn văn (khoảng 200 chữ) bàn về <b>tác hại của căn bệnh "nói nhiều làm ít"</b> trong giới trẻ.`, 
+                    nlvh: `Viết bài văn (khoảng 600 chữ) bình luận về vai trò của hành động thực tiễn trong việc biến ước mơ và lý tưởng thành hiện thực.`,
+                    kwType: 'Nghị luận', kwQ2: 'nói nhiều làm ít, mộng tưởng nhưng lười biếng', theme: 'hành động, lời nói sáo rỗng, nỗ lực thực tế'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: NGHỆ THUẬT VÀ SỰ SÁNG TẠO VÔ TẬN",
+                    text: `Người ta thường cho rằng nghệ thuật chỉ thuộc về những bức tranh của Picasso hay những bản giao hưởng của Beethoven. Nhưng thực chất, nghệ thuật hiện diện trong mọi khía cạnh của đời sống, từ cách một người đầu bếp nêm nếm gia vị, đến cách một lập trình viên viết nên những đoạn mã code gọn gàng, tinh tế. Sáng tạo là đặc quyền tối thượng của trí tuệ con người, là sự bứt phá ra khỏi những khuôn mẫu định sẵn để tạo ra cái mới. Trong thế giới đang thay đổi với tốc độ chóng mặt, nơi những công việc mang tính lặp lại đang dần bị thay thế bởi các hệ thống máy móc, khả năng sáng tạo chính là chiếc phao cứu sinh duy nhất. Người không có tư duy sáng tạo sẽ mãi mãi chạy theo sau cái bóng của người khác, trở thành những "cỗ máy" rập khuôn nhạt nhẽo. Sáng tạo không đòi hỏi bạn phải có tài năng thiên bẩm xuất chúng, nó chỉ bắt đầu từ sự tò mò vô tận, khát khao phá vỡ giới hạn và dũng khí dám thất bại. Một thế giới không có sáng tạo là một thế giới chết lâm sàng. Hãy để trí tưởng tượng của bạn cất cánh, bởi đó là đôi cánh duy nhất giúp con người bay xa hơn mọi giới hạn vật lý.`,
+                    q1: `Xác định thao tác lập luận chính.`, 
+                    q2: `Theo đoạn trích, sự sáng tạo được bắt đầu từ những yếu tố nào?`, 
+                    q3: `Phân tích tác dụng của việc liệt kê các công việc (người đầu bếp, lập trình viên) khi bàn về nghệ thuật.`, 
+                    q4: `Tại sao tác giả lại khẳng định: "Trong thế giới đang thay đổi... khả năng sáng tạo chính là chiếc phao cứu sinh duy nhất"?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về <b>sự cần thiết của tư duy đột phá, sáng tạo</b> để thoát khỏi lối sống rập khuôn.`, 
+                    nlvh: `Từ văn bản trên, viết bài văn (khoảng 600 chữ) bàn luận về tầm quan trọng của sức sáng tạo trong việc nâng tầm giá trị lao động và phát triển xã hội tương lai.`,
+                    kwType: 'Giải thích / Phân tích', kwQ2: 'sự tò mò vô tận, khát khao phá vỡ giới hạn, dũng khí dám thất bại', theme: 'sáng tạo, rập khuôn, trí tưởng tượng, đột phá'
+                },
                 {
                     type: "Nghị luận", title: "BÀI ĐỌC: TUỔI TRẺ VÀ KHÁT VỌNG",
                     text: `Tuổi trẻ là đặc ân vô giá của tạo hóa ban cho mỗi người. Thế nhưng, tuổi trẻ không phải là một viên kim cương vĩnh cửu để ta cất vào rương sắt và ngồi ngắm nghía. Nó là một tảng băng đang tan chảy. Nếu bạn không sử dụng nó để tưới mát cho những cánh đồng khát khao, để hòa mình vào dòng sông của những cống hiến, nó sẽ bốc hơi và biến mất không để lại dấu vết. Nhiều người trẻ hôm nay đang sống như thể họ có một nguồn năng lượng vô tận, họ hoang phí thời gian vào những cuộc vui vô bổ, những màn hình điện thoại sáng rực trong đêm thâu. Họ quên mất rằng, khi mùa xuân đi qua, những bông hoa chưa kịp nở sẽ vĩnh viễn tàn úa. Hãy thức dậy, hãy xỏ giày vào và chạy về phía mặt trời. Đất nước này, thế giới này đang cần những đôi tay rắn rỏi và những trái tim nồng nhiệt của các bạn.`,
@@ -696,7 +1049,174 @@ CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKD
                     text: `Mặt trời không phải là ánh sáng,<br>Mà là một bóng ma giấu mặt,<br>Nó lặng lẽ cười, để lại tàn dư<br>Là những cơn gió vô hình, quẩn quanh trong không gian.<br><br>Mặt trời lặn, nhưng không phải để ngủ,<br>Nó rời đi, để lại chúng ta, mơ hồ trong vệt sáng.<br>Tôi đứng đó, giữa cơn mưa hư vô,<br>Mọi giọt nước đều là những ký ức mờ nhạt,<br>Lâu dần, chúng sẽ tan biến vào trong hư không.<br><br>Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?<br>Từng khoảnh khắc trôi qua, như thể mặt trời chưa bao giờ lên,<br>Chỉ có bóng tối, luôn là bạn đồng hành trung thành.`,
                     q1: `Xác định thể thơ được sử dụng trong văn bản.`, q2: `Theo đoạn thơ, mặt trời lặn để lại "tàn dư" là gì?`, q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Mọi giọt nước đều là những ký ức mờ nhạt".`, q4: `Câu hỏi tu từ "Vậy là, có phải ta đã sống, hay chỉ là một sự lặp lại?" thể hiện tâm trạng gì của nhân vật trữ tình?`, nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về việc con người cần làm gì để <b>tránh sống hoài, sống phí (sự lặp lại)</b> trong kiếp nhân sinh hữu hạn.`, nlvh: `Từ bài thơ trên, hãy viết bài văn (khoảng 600 chữ) phân tích tâm trạng chới với, mơ hồ của con người trước sự chảy trôi vô tình của thời gian.`,
                     kwType: 'Thơ tự do', kwQ2: 'những cơn gió vô hình', theme: 'sống hoài phí, thời gian hữu hạn'
+                },
+                {
+                    type: "Tự sự", title: "BÀI ĐỌC: ĐỘ SÂU CỦA MỘT NỖI BUỒN",
+                    text: `Trong một phòng thí nghiệm nhỏ, một nhóm học sinh vừa hoàn thiện một hệ thống AI chatbot tích hợp trên bo mạch ESP32 và camera. Nó được đặt tên là "CareBot", thiết kế để giám sát và trò chuyện với người cao tuổi. Nhờ thuật toán thị giác máy tính, CareBot có thể phân tích nét mặt, phát hiện nụ cười, hay báo động khi có người vấp ngã. Nó hoạt động hoàn hảo, xử lý hàng triệu phép tính mỗi giây không sai lệch.<br><br>Một buổi chiều mưa, cậu học sinh lập trình ra nó ngồi gục đầu xuống bàn, đôi mắt đỏ hoe vì những áp lực vô hình từ kỳ thi sắp tới. CareBot quét khuôn mặt cậu, hệ thống nhấp nháy đèn LED xanh lam và phát ra giọng nói đều đều: "Nhịp tim tăng. Biểu cảm: Buồn bã. Đề xuất: Nghe nhạc thư giãn". Cậu bé cười nhạt: "Mày chỉ biết đọc dữ liệu thôi, CareBot ạ". AI im lặng mất hai giây, quạt tản nhiệt của nó quay nhẹ lên, rồi màn hình terminal hiện ra dòng chữ: "Tôi có thể tính toán quỹ đạo của một ném xiên, phân tích hàng vạn điểm ảnh để tìm ra một giọt nước mắt... Nhưng thưa lập trình viên, hãy dạy tôi thuật toán nào để tính được độ sâu của nỗi buồn trong mắt bạn?".`,
+                    q1: `Xác định phương thức biểu đạt chính.`, q2: `Theo văn bản, hệ thống AI chatbot "CareBot" được thiết kế với mục đích ban đầu là gì?`, q3: `Chỉ ra và nêu hiệu quả của biện pháp đối lập được sử dụng trong lời thoại cuối cùng của CareBot.`, q4: `Câu hỏi "hãy dạy tôi thuật toán nào để tính được độ sâu của nỗi buồn trong mắt bạn" gợi cho anh/chị suy nghĩ gì về sự khác biệt giữa trí tuệ nhân tạo và con người?`, nlxh: `Viết một đoạn văn (khoảng 200 chữ) bày tỏ suy nghĩ về <b>những giá trị cảm xúc cốt lõi của con người mà công nghệ không thể thay thế</b>.`, nlvh: `Viết bài văn (khoảng 600 chữ) bàn luận về mối quan hệ giữa công nghệ và tâm hồn con người trong bối cảnh xã hội ngày càng tự động hóa.`,
+                    kwType: 'Tự sự', kwQ2: 'giám sát và trò chuyện với người cao tuổi', theme: 'cảm xúc con người, công nghệ, giới hạn máy móc, thấu cảm'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: VÙNG AN TOÀN LÀ MỘT CHIẾC KÉN",
+                    text: `Hãy tưởng tượng một con nhộng từ chối việc xé toạc lớp vỏ kén của mình vì sợ hãi thế giới bên ngoài. Nó sẽ mãi mãi an toàn, không bị chim chóc dòm ngó, không phải chịu những cơn gió lạnh. Nhưng cái giá phải trả là nó vĩnh viễn không bao giờ có được đôi cánh bươm bướm rực rỡ để bay lượn giữa bầu trời. Vùng an toàn (Comfort zone) của con người cũng giống hệt chiếc kén ấy. Nó là một trạng thái tâm lý thoải mái, nơi mọi thứ đều quen thuộc, dễ đoán và không có rủi ro. Thế nhưng, nếu bạn luôn chọn những con đường phẳng lặng nhất, chọn những công việc lặp đi lặp lại mà không cần suy nghĩ, bạn đang dần tự tước đi khả năng thích nghi và sự sáng tạo của chính mình. Những con tàu neo đậu ở bến cảng thì luôn an toàn, nhưng người ta đóng tàu không phải để làm việc đó. Trưởng thành luôn bắt đầu ở nơi vùng an toàn kết thúc. Hãy dám bước ra ngoài vạch kẻ, dám chấp nhận những vết xước, bởi vì vinh quang không bao giờ mỉm cười với những kẻ chỉ biết trốn trong chăn ấm đệm êm.`,
+                    q1: `Xác định thao tác lập luận chính được sử dụng trong văn bản.`, q2: `Tác giả đã so sánh "vùng an toàn" của con người với những hình ảnh nào?`, q3: `Việc sử dụng hình ảnh "Những con tàu neo đậu ở bến cảng" có tác dụng gì trong việc truyền tải thông điệp?`, q4: `Anh/chị có đồng tình với quan điểm "Trưởng thành luôn bắt đầu ở nơi vùng an toàn kết thúc" không? Vì sao?`, nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>sự cần thiết của lòng dũng cảm khi bước ra khỏi "vùng an toàn"</b> của bản thân.`, nlvh: `Từ văn bản trên, hãy viết bài văn (khoảng 600 chữ) luận bàn về hành trình bứt phá giới hạn để tìm kiếm phiên bản tốt nhất của tuổi trẻ.`,
+                    kwType: 'Phân tích / Bình luận', kwQ2: 'chiếc kén, bến cảng', theme: 'vùng an toàn, bứt phá, dũng cảm, trải nghiệm'
+                },
+                {
+                    type: "Thơ", title: "BÀI ĐỌC: NHỮNG MẢNH VỠ CỦA THỜI GIAN",
+                    text: `Ta đánh rơi tuổi hai mươi trên những phím đàn<br>Lẫn trong tiếng lách cách của bàn phím khuya khoắt<br>Thế giới cuồn cuộn chảy qua màn hình bé loắt choắt<br>Chợt giật mình, tóc mẹ đã pha sương.<br><br>Có những vội vã che lấp đi yêu thương<br>Những cuộc gọi ngắn ngủi dăm ba câu dập máy<br>Những cái ôm thưa dần, những lời chào chống cháy<br>Ta cứ mải miết đi tìm những chân trời rất xa.<br><br>Nhưng vấp ngã rồi mới biết xót xa<br>Ngôi nhà cũ vẫn sáng đèn chờ đợi<br>Chỉ có thời gian là vô tình trôi vợi<br>Nhặt lại mảnh thanh xuân, chợt thấy khóe mắt cay.`,
+                    q1: `Xác định thể thơ của văn bản trên.`, q2: `Theo đoạn thơ, "ta" đã mải miết đi tìm kiếm điều gì?`, q3: `Chỉ ra và phân tích hiệu quả nghệ thuật của biện pháp liệt kê trong khổ thơ thứ hai.`, q4: `Hai câu thơ "Nhưng vấp ngã rồi mới biết xót xa / Ngôi nhà cũ vẫn sáng đèn chờ đợi" gợi lên cho anh/chị cảm xúc gì?`, nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bày tỏ suy nghĩ về <b>giá trị của sự trân trọng tình cảm gia đình giữa nhịp sống hối hả</b>.`, nlvh: `Từ bài thơ trên, viết bài văn (khoảng 600 chữ) phân tích tâm sự của nhân vật trữ tình về sự chững lại để nhìn nhận những giá trị đích thực bị lãng quên trong guồng quay cuộc sống.`,
+                    kwType: 'Thơ tự do', kwQ2: 'những chân trời rất xa', theme: 'gia đình, hối hả, trân trọng, thời gian'
+                },
+                // --- BẮT ĐẦU 10 ĐỀ THỜI SỰ & PHÂN TÍCH/SO SÁNH TÁC PHẨM ---
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: ĐẠI DỊCH CÔ ĐƠN TRONG THẾ GIỚI PHẲNG",
+                    text: `Dù chưa bao giờ nhân loại được kết nối nhiều như hiện tại qua các màn hình phẳng, nhưng chúng ta lại đang đối mặt với một "đại dịch cô đơn" chưa từng có. Theo một bài báo trên tờ The New York Times, thế hệ Z - những người sinh ra cùng internet - lại là thế hệ cảm thấy cô độc nhất. Chúng ta có hàng ngàn "bạn bè" trên mạng xã hội, những lượt thả tim không ngớt, những dòng bình luận rôm rả, nhưng lại hiếm khi có một người để gọi điện trút bầu tâm sự lúc hai giờ sáng. Thuật toán của các nền tảng công nghệ được thiết kế để giữ mắt chúng ta dán vào màn hình, tạo ra những "liều dopamine" ngắn hạn, nhưng lại tước đi khả năng giao tiếp sâu sắc ngoài đời thực. Trong những quán cà phê, không khó để bắt gặp hình ảnh những nhóm bạn ngồi cùng nhau nhưng mỗi người lại chìm đắm trong một thiết bị riêng. Sự cô đơn hiện đại không bắt nguồn từ việc ta ở một mình, mà bắt nguồn từ việc ta ở giữa đám đông nhưng cảm thấy không ai thực sự hiểu mình. Đã đến lúc chúng ta cần phải ngắt kết nối wifi để kết nối lại với con người thực, bằng những cái chạm thực và những ánh mắt chân thành.`,
+                    q1: `Xác định phương thức biểu đạt chính của văn bản trên.`, 
+                    q2: `Theo bài báo trên tờ The New York Times, thế hệ nào được coi là cảm thấy cô độc nhất?`, 
+                    q3: `Phân tích hiệu quả của biện pháp đối lập trong câu: "Chúng ta có hàng ngàn 'bạn bè' trên mạng xã hội... nhưng lại hiếm khi có một người để gọi điện trút bầu tâm sự lúc hai giờ sáng".`, 
+                    q4: `Anh/chị hiểu như thế nào về nhận định: "Sự cô đơn hiện đại không bắt nguồn từ việc ta ở một mình, mà bắt nguồn từ việc ta ở giữa đám đông nhưng cảm thấy không ai thực sự hiểu mình"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) đề xuất các giải pháp để giới trẻ <b>thoát khỏi "đại dịch cô đơn"</b> trong kỷ nguyên số.`, 
+                    nlvh: `Cảm nhận của anh/chị về hình tượng chiếc thuyền ngoài xa và câu chuyện của người đàn bà hàng chài qua đoạn trích sau:
+"<br><i>Chẳng hiểu sao tôi thấy nghẹt thở. Chiếc thuyền in một vóc dáng thô kệch, đóng tảng, quay mũi vào bờ... Người đàn bà trạc ngoài bốn mươi, một bề ngoài thô kệch, rỗ mặt. Lão đàn ông lập tức rút trong người ra một chiếc thắt lưng của lính ngụy ngày xưa... lão trút cơn giận như lửa cháy bằng cách dùng chiếc thắt lưng quật tới tấp vào lưng người đàn bà.</i><br>"
+(Trích <i>Chiếc thuyền ngoài xa</i> - Nguyễn Minh Châu). Từ đó, nhận xét về góc nhìn đa chiều của nhà văn trước cuộc sống.`,
+                    kwType: 'Nghị luận', kwQ2: 'thế hệ Z', theme: 'cô đơn, mạng xã hội, kết nối thực, bề ngoài và bản chất'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: VĂN HÓA HỐI HẢ VÀ SỰ KIỆT QUỆ",
+                    text: `Trong một bài thuyết trình tại diễn đàn kinh tế, một diễn giả đã chỉ ra sự nguy hiểm của "Hustle culture" (Văn hóa hối hả). Xã hội hiện đại đang tôn vinh những con người làm việc 14 tiếng một ngày, những đêm thức trắng để chạy deadline, coi sự bận rộn như một tấm huy chương chứng minh giá trị bản thân. Chúng ta bị cuốn vào một đường đua vô hình, nơi việc dừng lại nghỉ ngơi bị đánh đồng với sự lười biếng và tụt hậu. Tuy nhiên, cái giá phải trả cho lối sống vắt kiệt sức lực này là hội chứng Burnout (kiệt quệ cả về thể chất lẫn tinh thần). Những người trẻ lao vào guồng quay kiếm tiền và danh vọng, để rồi một ngày thức dậy thấy tâm hồn mình trống rỗng, cơ thể rệu rã mang đầy bệnh tật. Thành công là điều đáng tự hào, nhưng nó sẽ trở nên vô nghĩa nếu ta không còn sức khỏe để tận hưởng. Cuộc sống không phải là một cuộc chạy nước rút, mà là một cuộc chạy marathon. Chậm lại không có nghĩa là lùi bước, mà là để lấy đà đi xa hơn, để lắng nghe nhịp thở của chính mình và ngắm nhìn những bông hoa nở bên vệ đường mà bấy lâu nay ta đã bỏ lỡ vì đi quá vội.`,
+                    q1: `Xác định thao tác lập luận chính được sử dụng trong văn bản.`, 
+                    q2: `Theo diễn giả, xã hội hiện đại đang coi sự bận rộn như điều gì?`, 
+                    q3: `Chỉ ra và nêu tác dụng của biện pháp ẩn dụ trong câu: "Cuộc sống không phải là một cuộc chạy nước rút, mà là một cuộc chạy marathon".`, 
+                    q4: `Việc tác giả khuyên chúng ta "ngắm nhìn những bông hoa nở bên vệ đường" mang hàm ý gì?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) bàn về <b>giá trị của việc biết sống chậm lại</b> giữa nhịp sống hối hả hiện nay.`, 
+                    nlvh: `Phân tích đoạn thơ sau trong bài <i>Tây Tiến</i> (Quang Dũng):
+"<br><i>Tây Tiến đoàn binh không mọc tóc,
+<br>Quân xanh màu lá dữ oai hùm.
+<br>Mắt trừng gửi mộng qua biên giới,
+<br>Đêm mơ Hà Nội dáng kiều thơm.</i><br>"
+Từ đó, nhận xét về bút pháp lãng mạn và tinh thần bi tráng mà tác giả khắc họa qua hình tượng người lính.`,
+                    kwType: 'Bình luận / Phân tích', kwQ2: 'một tấm huy chương chứng minh giá trị bản thân', theme: 'văn hóa hối hả, sống chậm, sức khỏe, lãng mạn bi tráng'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: TRÁCH NHIỆM TRƯỚC VẾT THƯƠNG CỦA TRÁI ĐẤT",
+                    text: `Tại Hội nghị Thượng đỉnh về Biến đổi Khí hậu, một nhà hoạt động môi trường đã nghẹn ngào phát biểu: "Chúng ta không thừa kế Trái Đất từ tổ tiên, chúng ta đang vay mượn nó từ thế hệ tương lai". Lời cảnh tỉnh ấy như một nhát dao cứa vào lương tri nhân loại. Hàng thập kỷ qua, dưới danh nghĩa "phát triển kinh tế", con người đã xẻ thịt những cánh rừng nguyên sinh, xả hàng triệu tấn rác thải nhựa xuống đại dương và bơm vào bầu khí quyển những luồng khí độc hại. Kết quả là, Mẹ Thiên Nhiên đang nổi giận. Những trận siêu bão tàn khốc hơn, hạn hán kéo dài, băng tan ở hai cực và mực nước biển dâng cao không còn là lời đe dọa trên giấy, mà là thực tế tàn nhẫn đang cướp đi sinh mạng và sinh kế của hàng triệu người. Chúng ta không thể tiếp tục thái độ vô cảm, cho rằng việc bảo vệ môi trường là trách nhiệm của các chính trị gia hay những tổ chức vĩ mô. Mỗi chiếc túi nilon ta từ chối sử dụng, mỗi mầm cây ta gieo xuống đều là một lời xin lỗi muộn màng nhưng cần thiết gửi tới hành tinh này. Đừng để đến khi giọt nước cuối cùng cạn kiệt, con người mới nhận ra mình không thể uống được tiền.`,
+                    q1: `Xác định vấn đề trọng tâm được bàn luận trong văn bản.`, 
+                    q2: `Nhà hoạt động môi trường đã sử dụng câu nói nào để nhấn mạnh trách nhiệm của chúng ta với hành tinh?`, 
+                    q3: `Phân tích hiệu quả của biện pháp liệt kê khi nhắc đến những hậu quả của việc Mẹ Thiên Nhiên nổi giận.`, 
+                    q4: `Anh/chị hiểu như thế nào về câu nói: "Đừng để đến khi giọt nước cuối cùng cạn kiệt, con người mới nhận ra mình không thể uống được tiền"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ về <b>trách nhiệm của cá nhân trong việc bảo vệ môi trường sống</b>.`, 
+                    nlvh: `Cảm nhận vẻ đẹp của dòng sông Đà qua đoạn trích sau:
+"<br><i>Thuyền tôi trôi trên sông Đà. Cảnh ven sông ở đây lặng tờ... Bờ sông hoang dại như một bờ tiền sử. Bờ sông hồn nhiên như một nỗi niềm cổ tích tuổi xưa... Chao ôi, thấy thèm được giật mình vì một tiếng còi xúp-lê của một chuyến xe lửa đầu tiên...</i><br>"
+(Trích <i>Người lái đò Sông Đà</i> - Nguyễn Tuân). Qua đó nhận xét về cái tôi tài hoa, uyên bác của Nguyễn Tuân.`,
+                    kwType: 'Nghị luận', kwQ2: 'Chúng ta không thừa kế Trái Đất từ tổ tiên, chúng ta đang vay mượn nó từ thế hệ tương lai', theme: 'môi trường, trách nhiệm, thiên nhiên, tài hoa uyên bác'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: BẠO LỰC NGÔN TỪ TRÊN KHÔNG GIAN ẢO",
+                    text: `Trên không gian mạng hiện nay, chúng ta dễ dàng bắt gặp những "thẩm phán bàn phím" – những người sẵn sàng buông lời mạt sát, kết án một cá nhân dù chưa hiểu rõ thực hư câu chuyện. Một bài báo điều tra về nạn bắt nạt trên không gian mạng (Cyberbullying) đã chỉ ra một sự thật đáng sợ: Những ngôn từ độc hại gõ ra từ những ngón tay vô cảm có tính sát thương không kém gì một lưỡi dao. Khoác lên mình chiếc mặt nạ ẩn danh, nhiều người tự cho mình cái quyền được xúc phạm nhân phẩm, chà đạp lên nỗi đau của người khác để thỏa mãn sự ích kỷ và hiếu thắng của bản thân. Họ không nhìn thấy dòng nước mắt rơi sau màn hình của nạn nhân, không phải chứng kiến những sang chấn tâm lý dai dẳng, và đôi khi là cả những sinh mạng trẻ bị tước đoạt vì áp lực dư luận. Lời nói bay đi nhưng vết thương ở lại. Tự do ngôn luận không đồng nghĩa với tự do lăng nhục. Trước khi nhấn phím "Enter" để gửi đi một bình luận, hãy tự hỏi: Nếu đứng trực tiếp trước mặt người đó, ta có dám thốt ra những lời tàn nhẫn này không? Sự tử tế trên không gian ảo chính là thước đo chuẩn xác nhất cho phẩm giá của con người trong đời thực.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Theo bài báo, "thẩm phán bàn phím" là những người có hành động như thế nào?`, 
+                    q3: `Chỉ ra và nêu tác dụng của biện pháp tu từ trong câu: "Những ngôn từ độc hại gõ ra từ những ngón tay vô cảm có tính sát thương không kém gì một lưỡi dao".`, 
+                    q4: `Vì sao tác giả cho rằng: "Sự tử tế trên không gian ảo chính là thước đo chuẩn xác nhất cho phẩm giá của con người trong đời thực"?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) bàn về <b>sức mạnh và hậu quả của lời nói</b> trong thời đại mạng xã hội bùng nổ.`, 
+                    nlvh: `So sánh hình ảnh bát cháo hành mà Thị Nở mang cho Chí Phèo (<i>Chí Phèo</i> - Nam Cao) và chi tiết nồi cháo cám mà bà cụ Tứ thiết đãi nàng dâu mới (<i>Vợ nhặt</i> - Kim Lân). Từ đó làm nổi bật giá trị nhân đạo của hai tác phẩm.`,
+                    kwType: 'Nghị luận', kwQ2: 'sẵn sàng buông lời mạt sát, kết án một cá nhân dù chưa hiểu rõ', theme: 'bạo lực ngôn từ, tử tế, mạng xã hội, tình người, nhân đạo'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: HIỆU ỨNG BUỒNG VANG VÀ SỰ GIAM CẦM TƯ DUY",
+                    text: `Hãy tưởng tượng bạn đang đứng trong một căn phòng trống và hét lên, âm thanh vọng lại chỉ là tiếng của chính bạn. Đó chính là cách mà "Hiệu ứng buồng vang thông tin" (Echo chamber) đang hoạt động trên mạng xã hội. Các bài thuyết trình của những cựu kỹ sư công nghệ lớn đã tiết lộ cách thuật toán theo dõi những gì ta thích, từ đó chỉ hiển thị những nội dung, quan điểm đồng thuận với ta. Điều này tạo ra một lớp bong bóng bộ lọc êm ái, khiến ta ảo tưởng rằng cả thế giới đều có cùng suy nghĩ với mình. Hậu quả là, tư duy phản biện của con người ngày càng cùn mòn. Chúng ta trở nên bảo thủ, mất đi khả năng lắng nghe và dung nạp những ý kiến trái chiều. Khi gặp một luồng thông tin khác biệt, phản ứng đầu tiên không phải là phân tích mà là tấn công và bài xích. Sự giam cầm tư duy này nguy hiểm ở chỗ nó vô hình. Để phá vỡ chiếc lồng kính ấy, chúng ta cần chủ động tìm kiếm những tiếng nói khác biệt, tập đặt mình vào vị trí của người khác và học cách chấp nhận rằng: Sự thật thường đa diện, và không ai giữ độc quyền chân lý.`,
+                    q1: `Vấn đề trọng tâm được đề cập trong văn bản là gì?`, 
+                    q2: `Theo văn bản, thuật toán của mạng xã hội hoạt động như thế nào để tạo ra "buồng vang thông tin"?`, 
+                    q3: `Nêu hiệu quả của việc sử dụng hình ảnh "lớp bong bóng bộ lọc êm ái".`, 
+                    q4: `Anh/chị có đồng tình với ý kiến "Sự thật thường đa diện, và không ai giữ độc quyền chân lý" không? Vì sao?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>tầm quan trọng của tư duy độc lập và khả năng tiếp nhận sự khác biệt</b> trong xã hội hiện đại.`, 
+                    nlvh: `Phân tích vẻ đẹp của đoạn thơ sau trong bài <i>Đất Nước</i> (Nguyễn Khoa Điềm):
+"<br><i>Khi ta lớn lên Đất Nước đã có rồi
+<br>Đất Nước có trong những cái 'ngày xửa ngày xưa' mẹ thường hay kể.
+<br>Đất Nước bắt đầu với miếng trầu bây giờ bà ăn
+<br>Đất Nước lớn lên khi dân mình biết trồng tre mà đánh giặc...</i><br>"
+Từ đó, nhận xét về tư tưởng "Đất Nước của Nhân dân" được thể hiện qua đoạn thơ.`,
+                    kwType: 'Nghị luận', kwQ2: 'chỉ hiển thị những nội dung, quan điểm đồng thuận với ta', theme: 'tư duy độc lập, buồng vang, tiếp nhận khác biệt, cội nguồn'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: HỘI CHỨNG FOMO VÀ ÁP LỰC ĐỒNG TRANG LỨA",
+                    text: `Một tạp chí tâm lý học thanh thiếu niên vừa công bố bài viết về "FOMO" - Fear Of Missing Out (Hội chứng sợ bị bỏ lỡ). Đây là một trạng thái tâm lý đang ăn mòn niềm vui sống của hàng triệu người trẻ. Mỗi khi mở điện thoại, ta thấy bạn bè đi du lịch sang chảnh, khoe giấy báo trúng tuyển trường đại học danh giá, hay sắm những món đồ hiệu đắt tiền. Sự hào nhoáng ấy vô tình tạo ra một áp lực đồng trang lứa (Peer pressure) vô hình nhưng đè nặng lên ngực. Ta bắt đầu so sánh hậu trường đầy rẫy lộn xộn của mình với những thước phim highlight đã qua chỉnh sửa của người khác. Ta sợ mình đi chậm hơn, sợ mình bị gạt ra khỏi những cuộc vui, sợ tuổi trẻ của mình không đủ "rực rỡ". Thế nhưng, chiếc bóng của sự đố kỵ và lo âu không bao giờ dẫn lối đến hạnh phúc. Mỗi người là một cá thể độc bản, với một hệ quy chiếu và múi giờ thành công hoàn toàn khác nhau. Obama nghỉ hưu ở tuổi 55, còn Trump đắc cử tổng thống ở tuổi 70. Chẳng ai đi trước, cũng chẳng ai đi sau. Việc của bạn không phải là cuống cuồng chạy theo nhịp bước của đám đông, mà là vững tin bước đi trên con đường mình đã chọn, tỏa sáng theo cách của riêng mình.`,
+                    q1: `Xác định thao tác lập luận chính.`, 
+                    q2: `Hội chứng "FOMO" được nhắc đến trong bài viết là gì?`, 
+                    q3: `Chỉ ra biện pháp tu từ trong câu: "Ta bắt đầu so sánh hậu trường đầy rẫy lộn xộn của mình với những thước phim highlight đã qua chỉnh sửa của người khác" và nêu tác dụng.`, 
+                    q4: `Ý nghĩa của việc dẫn chứng về Obama và Trump trong đoạn cuối là gì?`, 
+                    nlxh: `Viết đoạn văn nghị luận (khoảng 200 chữ) về cách giới trẻ <b>vượt qua áp lực đồng trang lứa (Peer pressure)</b> để sống là chính mình.`, 
+                    nlvh: `Cảm nhận diễn biến tâm lý và hành động của nhân vật Mị trong đêm mùa đông cứu A Phủ qua đoạn trích: 
+"<br><i>Lúc ấy đã khuya... Mị lé mắt trông sang, thấy hai mắt A Phủ cũng vừa mở, một dòng nước mắt lấp lánh bò xuống hai hõm má đã xám đen lại. Nhìn thấy tình cảnh như thế, Mị chợt nhớ lại đêm năm trước A Sử trói Mị... Mị rút con dao nhỏ cắt lúa, cắt nút dây mây... Mị đứng lặng trong bóng tối. Rồi Mị cũng vụt chạy ra.</i><br>"
+(Trích <i>Vợ chồng A Phủ</i> - Tô Hoài). Qua đó, làm nổi bật sức sống tiềm tàng của con người Tây Bắc.`,
+                    kwType: 'Bình luận / Phân tích', kwQ2: 'Fear Of Missing Out (Hội chứng sợ bị bỏ lỡ)', theme: 'FOMO, áp lực đồng trang lứa, bản ngã, sức sống tiềm tàng'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: CHỦ NGHĨA TIÊU DÙNG VÀ NHỮNG MÓN ĐỒ VÔ HÌNH",
+                    text: `Trong một bài báo phân tích về xã hội hiện đại, tác giả đã viết: "Chủ nghĩa tiêu dùng đang xui khiến chúng ta mua những thứ ta không cần, bằng số tiền ta chưa có, để gây ấn tượng với những người ta không thích". Chúng ta đang sống trong kỷ nguyên của "thời trang nhanh" và những đợt siêu sale giảm giá diễn ra liên tục. Quảng cáo bủa vây từ đường phố đến mạng xã hội, gieo rắc vào đầu ta suy nghĩ rằng: sắm chiếc điện thoại đời mới nhất, mặc bộ đồ hàng hiệu chính là cách định vị đẳng cấp. Ta lấp đầy tủ quần áo đến mức không còn chỗ trống, nhưng mỗi sáng vẫn than phiền "không có gì để mặc". Khi mua sắm trở thành một cách để giải tỏa căng thẳng tâm lý, ta đang tự biến mình thành nô lệ của vật chất. Những món đồ mới chỉ mang lại niềm vui ngắn ngủi, rồi nhanh chóng bị lãng quên ở góc phòng, nhường chỗ cho những khát khao sở hữu đồ mới khác. Hạnh phúc đích thực không nằm ở việc ta có bao nhiêu món đồ, mà nằm ở việc ta biết hài lòng với những gì mình đang có. Lối sống tối giản không chỉ giúp giải phóng không gian vật lý, mà quan trọng hơn, nó giải phóng tâm trí ta khỏi lòng tham vô đáy.`,
+                    q1: `Chủ đề chính của đoạn trích là gì?`, 
+                    q2: `Tác giả định nghĩa thế nào về cách "Chủ nghĩa tiêu dùng" đang xui khiến chúng ta?`, 
+                    q3: `Chỉ ra và nêu tác dụng của biện pháp đối lập trong câu: "Ta lấp đầy tủ quần áo đến mức không còn chỗ trống, nhưng mỗi sáng vẫn than phiền 'không có gì để mặc'".`, 
+                    q4: `Anh/chị hiểu như thế nào về lợi ích của "Lối sống tối giản" được nhắc đến ở cuối bài?`, 
+                    nlxh: `Viết đoạn văn (khoảng 200 chữ) bày tỏ suy nghĩ về <b>hệ lụy của lối sống chạy theo vật chất, phù phiếm</b> ở một bộ phận giới trẻ hiện nay.`, 
+                    nlvh: `Phân tích bức tranh tứ bình qua đoạn thơ sau trong bài <i>Việt Bắc</i> (Tố Hữu):
+"<br><i>Ta về, mình có nhớ ta
+<br>Ta về, ta nhớ những hoa cùng người.
+<br>Rừng xanh hoa chuối đỏ tươi
+<br>Đèo cao nắng ánh dao gài thắt lưng.
+<br>Ngày xuân mơ nở trắng rừng
+<br>Nhớ người đan nón chuốt từng sợi giang...</i><br>"
+Nhận xét về sự hòa quyện giữa vẻ đẹp thiên nhiên và con người lao động trong thơ Tố Hữu.`,
+                    kwType: 'Nghị luận', kwQ2: 'mua những thứ không cần, bằng số tiền chưa có, để gây ấn tượng với người không thích', theme: 'vật chất, tiêu dùng, lối sống tối giản, hòa quyện thiên nhiên'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: GIÁ TRỊ CỦA SỰ THẤU CẢM",
+                    text: `Trong một buổi tọa đàm về tâm lý giáo dục, giáo sư tâm lý học đã nhấn mạnh: "Chúng ta đang sống trong một thế giới dư thừa sự phán xét nhưng lại thiếu vắng sự thấu cảm". Thấu cảm không chỉ là lòng thương hại từ trên cao nhìn xuống, cũng không phải là sự đồng tình mù quáng. Thấu cảm là khả năng bước ra khỏi cái tôi chật hẹp, xỏ chân vào đôi giày của người khác để hiểu được những bước đi chông gai mà họ đã trải qua. Khi thấy một học sinh ngủ gục trong lớp, một cái nhìn phán xét sẽ cho rằng đó là sự lười biếng, nhưng một góc nhìn thấu cảm sẽ tự hỏi liệu đêm qua đứa trẻ ấy có phải đi làm thêm phụ giúp gia đình hay không. Sự thấu cảm giúp ta phá vỡ những bức tường định kiến, kết nối con người với con người bằng sợi dây của tình yêu thương vô điều kiện. Trong một xã hội đầy rẫy những tổn thương và áp lực, sự thấu cảm chính là liều thuốc chữa lành kỳ diệu nhất. Nó nhắc nhở chúng ta rằng, trước khi trở thành những người tài giỏi, những doanh nhân thành đạt, chúng ta cần phải học cách trở thành một con người đúng nghĩa – một con người biết đau trước nỗi đau của đồng loại.`,
+                    q1: `Xác định phương thức biểu đạt chính.`, 
+                    q2: `Theo giáo sư tâm lý học, định nghĩa về "sự thấu cảm" là gì?`, 
+                    q3: `Phân tích tác dụng của việc đưa ra ví dụ "một học sinh ngủ gục trong lớp" trong đoạn trích.`, 
+                    q4: `Tại sao tác giả lại khẳng định sự thấu cảm là "liều thuốc chữa lành kỳ diệu nhất"?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về <b>ý nghĩa của sự thấu cảm</b> trong các mối quan hệ xã hội ngày nay.`, 
+                    nlvh: `Phân tích tâm trạng và hành động của nhân vật Tràng trong buổi sáng hôm sau khi nhặt được vợ qua đoạn trích: 
+"<br><i>Tràng vươn vai kéo dài một tiếng... Hắn chắp hai tay sau lưng, lững thững bước ra sân. Cảnh tượng thật thế, xung quanh mình có cái gì vừa thay đổi mới mẻ, khác lạ... Bỗng nhiên hắn thấy hắn thương yêu gắn bó với cái nhà của hắn lạ lùng... Bây giờ hắn mới thấy hắn nên người, hắn thấy hắn có bổn phận phải lo lắng cho vợ con sau này.</i><br>"
+(Trích <i>Vợ nhặt</i> - Kim Lân). Qua đó làm nổi bật sự biến đổi tâm lý do sức mạnh của tình người.`,
+                    kwType: 'Nghị luận', kwQ2: 'bước ra khỏi cái tôi, xỏ chân vào đôi giày người khác để hiểu họ', theme: 'thấu cảm, phán xét, tình người, sự biến đổi tâm lý'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: SỰ LÊN NGÔI CỦA TRÍ TUỆ NHÂN TẠO VÀ BẢN SẮC CON NGƯỜI",
+                    text: `Trong một bài luận mang tên "Ngày mai của nhân loại", một học giả công nghệ viết: "Trí tuệ nhân tạo (AI) có thể vẽ một bức tranh theo phong cách Van Gogh trong 3 giây, có thể sáng tác một bản sonata, và thậm chí lập trình ra những phần mềm phức tạp. Khi ranh giới giữa máy móc và con người ngày càng mờ đi, nhiều người bắt đầu lo sợ về sự thay thế". Sự thật là, máy móc sẽ cướp đi những công việc mang tính lặp lại, nhưng nó không thể cướp đi bản sắc của chúng ta. Một bài thơ do AI viết có thể chuẩn chỉnh về vần điệu, nhưng nó vĩnh viễn không mang hơi ấm của những đêm thao thức, không mang nỗi đau xé lòng của sự chia ly hay niềm hân hoan tột độ của tình yêu. AI là kết quả của thuật toán và dữ liệu, còn con người là sinh thể của cảm xúc, trải nghiệm và tâm hồn. Thách thức lớn nhất trong tương lai không phải là làm sao để chạy đua tốc độ tính toán với máy móc, mà là làm sao để trở nên "người" hơn. Chúng ta cần quay về trau dồi những kỹ năng mềm: sự thấu cảm, tư duy phản biện, khả năng kết nối cảm xúc và đạo đức. Kỷ nguyên AI không phải là dấu chấm hết, mà là lời thức tỉnh để con người tìm lại phần hồn tinh túy nhất của chính mình.`,
+                    q1: `Xác định vấn đề nghị luận của đoạn trích.`, 
+                    q2: `Theo đoạn trích, sự khác biệt căn bản giữa bài thơ do AI viết và tác phẩm của con người là gì?`, 
+                    q3: `Phân tích biện pháp đối lập trong câu: "AI là kết quả của thuật toán và dữ liệu, còn con người là sinh thể của cảm xúc, trải nghiệm và tâm hồn".`, 
+                    q4: `Theo anh/chị, việc tác giả cho rằng "Thách thức lớn nhất... là làm sao để trở nên 'người' hơn" mang ý nghĩa gì?`, 
+                    nlxh: `Viết một đoạn văn nghị luận (khoảng 200 chữ) bàn về việc <b>giới trẻ cần trang bị những kỹ năng gì</b> để không bị thay thế trong kỷ nguyên Trí tuệ nhân tạo.`, 
+                    nlvh: `So sánh hình tượng người lính thời chống Pháp và chống Mỹ qua hai đoạn thơ:
+"<br><i>Áo anh rách vai
+<br>Quần tôi có vài mảnh vá
+<br>Miệng cười buốt giá
+<br>Chân không giày
+<br>Thương nhau tay nắm lấy bàn tay.</i><br>" (<i>Đồng chí</i> - Chính Hữu)
+và:
+"<br><i>Không có kính, rồi xe không có đèn,
+<br>Không có mui xe, thùng xe có xước,
+<br>Xe vẫn chạy vì miền Nam phía trước:
+<br>Chỉ cần trong xe có một trái tim.</i><br>" (<i>Bài thơ về tiểu đội xe không kính</i> - Phạm Tiến Duật).`,
+                    kwType: 'Nghị luận', kwQ2: 'không mang hơi ấm, nỗi đau, niềm hân hoan cảm xúc', theme: 'AI, công nghệ, bản sắc, linh hồn, người lính'
+                },
+                {
+                    type: "Nghị luận", title: "BÀI ĐỌC: GIỮ GÌN BẢN SẮC TRONG CƠN LỐC TOÀN CẦU HÓA",
+                    text: `Tại một diễn đàn văn hóa quốc tế, một nhà nghiên cứu đã đưa ra lời cảnh báo: "Toàn cầu hóa mang lại cho chúng ta cơ hội trở thành công dân toàn cầu, nhưng cũng mang đến nguy cơ biến tất cả thành những bản sao mờ nhạt vô quốc tịch". Sự giao thoa văn hóa diễn ra mạnh mẽ qua âm nhạc, phim ảnh, thời trang và mạng xã hội. Giới trẻ thuộc làu những trào lưu nhảy múa trên TikTok, biết rõ lịch sử của các ban nhạc thần tượng nước ngoài, nhưng lại lúng túng khi được hỏi về lịch sử chống ngoại xâm oai hùng của dân tộc, hay tỏ ra thờ ơ trước những làn điệu dân ca truyền thống. Hòa nhập là quy luật tất yếu để phát triển, nhưng hòa nhập không có nghĩa là hòa tan. Một cái cây muốn vươn cành đón gió bốn phương thì bộ rễ của nó phải bám sâu vào lòng đất mẹ. Văn hóa dân tộc chính là bộ rễ ấy. Giữ gìn bản sắc không phải là khư khư mặc áo dài trong mọi sinh hoạt hay từ chối tiếp thu văn minh nhân loại, mà là sự tự tôn, tự hào về cội nguồn, là cốt cách bên trong để khi đứng giữa thế giới rộng lớn, ta vẫn kiêu hãnh khẳng định: "Tôi là người Việt Nam". Đánh mất bản sắc văn hóa, là đánh mất tấm thẻ căn cước thiêng liêng nhất của một dân tộc.`,
+                    q1: `Xác định thao tác lập luận chính.`, 
+                    q2: `Nhà nghiên cứu đã cảnh báo nguy cơ gì mà toàn cầu hóa mang lại?`, 
+                    q3: `Phân tích ý nghĩa của hình ảnh so sánh: "Một cái cây muốn vươn cành đón gió bốn phương thì bộ rễ của nó phải bám sâu vào lòng đất mẹ".`, 
+                    q4: `Theo tác giả, "Giữ gìn bản sắc" thực chất là những hành động, thái độ như thế nào?`, 
+                    nlxh: `Viết một đoạn văn (khoảng 200 chữ) trình bày suy nghĩ của anh/chị về <b>trách nhiệm của thanh niên trong việc bảo vệ bản sắc văn hóa dân tộc</b> thời kỳ hội nhập.`, 
+                    nlvh: `Phân tích vẻ đẹp của con sông Hương ở thượng nguồn qua đoạn trích:
+"<br><i>Trước khi về đến vùng châu thổ êm đềm, nó đã là một bản trường ca của rừng già, rầm rộ giữa bóng cây đại ngàn, mãnh liệt qua những ghềnh thác, cuộn xoáy như cơn lốc vào những đáy vực bí ẩn, và cũng có lúc nó trở nên dịu dàng và say đắm giữa những dặm dài chói lọi màu đỏ của hoa đỗ quyên rừng...</i><br>"
+(Trích <i>Ai đã đặt tên cho dòng sông?</i> - Hoàng Phủ Ngọc Tường). Nhận xét về chất thơ trong văn xuôi của tác giả.`,
+                    kwType: 'Bình luận / Giải thích', kwQ2: 'biến tất cả thành những bản sao mờ nhạt vô quốc tịch', theme: 'bản sắc văn hóa, toàn cầu hóa, cội nguồn, chất thơ văn xuôi'
                 }
+                // --- KẾT THÚC 10 ĐỀ MỚI ---
             ];
 
             let poolToUse = (type === 'ai_classic') ? classicTexts : normalTopics;
@@ -758,5 +1278,15 @@ CHỈ TRẢ VỀ JSON THEO ĐÚNG ĐỊNH DẠNG NÀY, KHÔNG CÓ TEXT HAY MARKD
             return { html: html, explanations: sol };
         }
     </script>
+    <a href="https://trungnguyen123456789.github.io/menu/" 
+   style="position: fixed; bottom: 20px; left: 20px; z-index: 999; 
+          background: var(--accent); color: var(--bg-color); 
+          padding: 10px 20px; border-radius: 30px; 
+          text-decoration: none; font-weight: bold; 
+          box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+          display: flex; align-items: center; gap: 8px;">
+   🏠 Trở về Menu
+</a>
+
 </body>
 </html>
